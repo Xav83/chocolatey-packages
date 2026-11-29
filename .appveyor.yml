@@ -22,6 +22,12 @@ environment:
 
   # Github token to commit pushed packages to repository
   github_user_repo: Xav83/chocolatey-packages
+
+  # Identity of the commits AU pushes back to develop (updated packages): a bot name with the
+  # GitHub noreply address of the account (<user id>+<login>@users.noreply.github.com), so the
+  # commits are linked to Xav83's profile without exposing an email address.
+  git_user_name: Xav83 AU bot
+  git_user_email: 6787157+Xav83@users.noreply.github.com
   github_api_key:
     secure: LjfwT10fEcZ6f5XaJhGvjeHiYWj/WhUzNZZMskOUrF+fV4yaCWvIJkwNbzVR8Jci #https://ci.appveyor.com/tools/encrypt
 
@@ -43,8 +49,8 @@ environment:
     secure: KFn01PhupUymxo8Q5SyiT713EG/Btb7vZ6M2pXvzNFv7BG+drdTyhrtxMjKXb0Tf
 
 init:
-- git config --global user.email "chocolatey@realdimensions.net"
-- git config --global user.name "Chocolatey"
+- git config --global user.email "%git_user_email%"
+- git config --global user.name "%git_user_name%"
 - git config --global core.safecrlf false
 
 install:
