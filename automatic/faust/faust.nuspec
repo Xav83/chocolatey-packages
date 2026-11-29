@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>faust</id>
     <title>Faust - Programming Language for Audio Applications and Plugins</title>
-    <version>2.70.0</version>
+    <version>2.95.5</version>
     <authors>grame-cncm</authors>
     <owners>Xav83</owners>
     <summary>Functional programming language for signal processing and sound synthesis</summary>
