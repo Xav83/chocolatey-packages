@@ -1,35 +1,30 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/ccache/ccache/releases'
+$repository = 'ccache/ccache'
 
 function global:au_SearchReplace {
     @{
         'tools\chocolateyInstall.ps1' = @{
             "(^[$]url64\s*=\s*)('.*')"      = "`$1'$($Latest.URL64)'"
-            "(^[$]url32\s*=\s*)('.*')"      = "`$1'$($Latest.URL32)'"
-            "(^[$]checksum32\s*=\s*)('.*')" = "`$1'$($Latest.Checksum32)'"
             "(^[$]checksum64\s*=\s*)('.*')" = "`$1'$($Latest.Checksum64)'"
         }
      }
 }
 
 function global:au_GetLatest {
-    $download_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
+    # 64-bit zip: 'ccache-<v>-windows-x86_64.zip'. ccache no longer ships a 32-bit Windows build, and
+    # the 'windows-aarch64' zip must never be picked.
+    $release = Get-GitHubReleaseAsset -Repository $repository -AssetPattern '^ccache-[\d.]+-windows-x86_64\.zip$'
+    if (!$release) { return 'ignore' }
 
-    $re  = "github.com.+ccache-.+-windows-.+.zip$"
-    $url = $download_page.links | Where-Object href -match $re | Select-Object -First 2 -expand href
+    # Tags like 'v4.14' are published as '4.14.0', as Chocolatey normalizes versions to 3 parts.
+    $version = $release.Version
+    if ($version -match '^\d+\.\d+$') { $version += '.0' }
 
-    $version = $url[0] -split '/' -replace 'v','' | Select-Object -Last 1 -Skip 1
-    $charCount = ($version.ToCharArray() | Where-Object {$_ -eq '.'} | Measure-Object).Count
-    if ($charCount -eq 1)
-    {
-        $version = $version + ".0"
-    }
-    $url32 = $url[0]
-    $url64 = $url[1]
-
-    $Latest = @{ URL32 = $url32; URL64 = $url64; Version = $version }
+    $Latest = @{ URL64 = $release.Url; Version = $version }
+    Set-ReleaseChecksum -Latest $Latest -Release $release -Arch 64
     return $Latest
 }
 
-update
+update -ChecksumFor 64
