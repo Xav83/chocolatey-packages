@@ -1,9 +1,9 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$url32       = ''
-$url64       = ''
-$checksum32  = ''
-$checksum64  = ''
+$url32       = 'https://github.com/conan-io/conan/releases/download/2.34.0/conan-2.34.0-windows-i686-installer.exe'
+$url64       = 'https://github.com/conan-io/conan/releases/download/2.34.0/conan-2.34.0-windows-x86_64-installer.exe'
+$checksum32  = '5c5fc0e4090b458457af2398e4c6f8f954163761e0c856715c78bfea05ca6b94'
+$checksum64  = 'd161e18eda229ebd5bc86435580c64296c93fa4cd1d03cca455280bb30754fa7'
 
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
