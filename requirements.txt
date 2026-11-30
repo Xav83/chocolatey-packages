@@ -1,5 +1,5 @@
 black==26.10.1
 twitter-api-client==0.10.22
-ruff==0.17.5
+ruff==0.17.6
 codespell==2.4.3
-zizmor==1.32.0
+zizmor==1.33.1
