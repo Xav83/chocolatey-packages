@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>arrowdl</id>
     <title>ArrowDL</title>
-    <version>2.5.8</version>
+    <version>4.2.1</version>
     <authors>setvisible</authors>
     <owners>Xav83</owners>
     <summary>ArrowDL is a standalone download manager for Windows, MacOS and Linux.</summary>
