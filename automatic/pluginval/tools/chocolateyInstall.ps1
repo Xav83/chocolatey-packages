@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop'
 
 $packageName = $env:ChocolateyPackageName
-$url64       = 'https://github.com/Tracktion/pluginval/releases/download/v0.3.0/pluginval_Windows.zip'
-$checksum64  = '70d0154d1169f990c5c0d3759d5a3258d36659ef58ab42e917f345bed304e574'
+$url64       = 'https://github.com/Tracktion/pluginval/releases/download/v2.0.0-beta3/pluginval_Windows.zip'
+$checksum64  = 'da158e918b60430c6a5223cd99cc2e746bda604e583258c400898caf4e95c523'
 
 $packageArgs = @{
   packageName    = $packageName
