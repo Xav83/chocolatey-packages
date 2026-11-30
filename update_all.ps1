@@ -50,7 +50,9 @@ $Options = [ordered]@{
         Path    = "$PSScriptRoot\update_info.xml"           #Path where to save the run info
     }
 
-    Mail = if ($Env:mail_user) {
+    # Emails the package errors (with update_info.xml) through Gmail SMTP: mail_pass is a Gmail
+    # app password. Skipped when the credentials are missing, so local runs don't try to send.
+    Mail = if ($Env:mail_user -and $Env:mail_pass) {
             @{
                 To         = $Env:mail_user
                 Server     = $Env:mail_server
@@ -78,6 +80,3 @@ $Options = [ordered]@{
 if ($ForcedPackages) { Write-Host "FORCED PACKAGES: $ForcedPackages" }
 $global:au_Root = $Root                                    #Path to the AU packages
 $global:info = Update-AUPackages -Name $Name -Options $Options
-
-#Uncomment to fail the build on AppVeyor on any package error
-#if ($global:info.error_count.total) { throw 'Errors during update' }

@@ -31,11 +31,13 @@ environment:
   github_api_key:
     secure: LjfwT10fEcZ6f5XaJhGvjeHiYWj/WhUzNZZMskOUrF+fV4yaCWvIJkwNbzVR8Jci #https://ci.appveyor.com/tools/encrypt
 
-  # Mail credentials - for error notifications
+  # Mail credentials - for the AU error emails (update_all.ps1) and the build failure emails.
+  # mail_pass is a Gmail app password (https://myaccount.google.com/apppasswords), encrypted
+  # with https://ci.appveyor.com/tools/encrypt. AU's emails are skipped while it is empty.
   mail_user:
-    secure: 2QYTLplN8XL9levuMol3EUEijjyfkSXKfoPmoIFqPlM #https://ci.appveyor.com/tools/encrypt
+    secure: 2QYTLplN8XL9levuMol3EUEijjyfkSXKfoPmoIFqPlM
   mail_pass:
-    secure: #https://ci.appveyor.com/tools/encrypt
+    secure: 74Wha2ozkKixTmb4NExh40KxX7Qc6/6Z8A1h+o/Js9o=
   mail_server: smtp.gmail.com
   mail_port: 587
   mail_enablessl: true
@@ -94,6 +96,18 @@ build_script:
 
     ./update_all.ps1 -ForcedPackages $forced
     7z a au_temp.zip $Env:TEMP\chocolatey\au\*
+
+    # Fail the build when a package has an error, so AppVeyor's failure email (notifications
+    # below) fires. The run is already done: updated packages are pushed and committed, and the
+    # gist report is published, before this point.
+    if ($global:info.error_count.total) { throw "AU: $($global:info.error_count.total) package error(s), see the gist report" }
+
+# Artifacts are only collected on success: upload them on failure too, to debug the errors.
+on_failure:
+- ps: |
+    'update_info.xml', 'Update-AUPackages.md', 'au_temp.zip' |
+        Where-Object { Test-Path $_ } |
+        ForEach-Object { Push-AppveyorArtifact $_ }
 
 artifacts:
 - path: update_info.xml
