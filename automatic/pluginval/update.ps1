@@ -1,6 +1,7 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/Tracktion/pluginval/releases'
+$repository = 'Tracktion/pluginval'
 
 function global:au_SearchReplace {
     @{
@@ -12,19 +13,15 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $releases_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
-    $release_tag_url = "https://github.com" + ($releases_page.Links.Href -match "/tag/" | Select-Object -First 1)
+    # Windows zip: 'pluginval_Windows.zip' (no version in the name: the version comes from the tag).
+    # Beta tags such as 'v2.0.0-beta3' are accepted: they are published as Chocolatey pre-release
+    # versions, so 'choco install pluginval' keeps installing the latest stable version.
+    $release = Get-GitHubReleaseAsset -Repository $repository -AssetPattern '^pluginval_Windows\.zip$' `
+        -TagPattern '^v?\d+(\.\d+)+(-beta\d+)?$'
+    if (!$release) { return 'ignore' }
 
-    $expanded_assets_url = $release_tag_url -replace "/tag/","/expanded_assets/"
-    $assets_page = Invoke-WebRequest -Uri $expanded_assets_url -UseBasicParsing
-
-    $re  = "pluginval_Windows.zip$"
-    $url = $assets_page.Links.Href -match $re | Select-Object -First 1
-
-    $version = $url -split '/' -replace 'v','' | Select-Object -Last 1 -Skip 1
-    $url64 = 'https://github.com' + $url
-
-    $Latest = @{ URL64 = $url64; Version = $version }
+    $Latest = @{ URL64 = $release.Url; Version = $release.Version }
+    Set-ReleaseChecksum -Latest $Latest -Release $release -Arch 64
     return $Latest
 }
 
