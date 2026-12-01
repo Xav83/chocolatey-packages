@@ -1,4 +1,5 @@
-﻿# AU Packages Template: https://github.com/majkinetor/au-packages-template
+﻿# Updates all the packages in automatic/ with chocolatey-au. Run by AppVeyor (.appveyor.yml): it
+# also commits the updated packages, publishes the report gist and sends the error emails.
 
 param([string] $Name, [string] $ForcedPackages, [string] $Root = "$PSScriptRoot\automatic")
 

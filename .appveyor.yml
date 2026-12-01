@@ -7,15 +7,12 @@ max_jobs: 1
 # Chocolatey CLI 2.x is required: the community repository rejects non-normalized versions
 # (e.g. 4.1.0.0 instead of 4.1.0) that Chocolatey 0.10.x produces. It needs .NET 4.8.
 image: Visual Studio 2022
-# History plugin requires complete log
-#clone_depth: 5
+# No clone_depth: AU's History plugin (update_all.ps1) needs the complete git log.
 branches:
   only:
   - develop
 skip_tags: true
 skip_branch_with_pr: true
-#build:
-#  verbosity: minimal
 
 environment:
   au_push: true
@@ -120,6 +117,3 @@ notifications:
   on_build_success: false
   on_build_failure: true
   on_build_status_changed: true
-
-#on_finish:
-#- ps: $blockRdp = $true; iex ((new-object net.webclient).DownloadString('https://raw.githubusercontent.com/appveyor/ci/master/scripts/enable-rdp.ps1'))
