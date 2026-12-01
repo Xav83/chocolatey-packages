@@ -9,7 +9,9 @@ $packageArgs = @{
   url64Bit       = $url64
   checksum64     = $checksum64
   checksumType64 = 'sha256'
-  fileFullPath   = Join-Path (Split-Path $MyInvocation.MyCommand.Definition) "FanFicFarePlugin.zip"
+  # Downloaded to Chocolatey's temp folder, not to the package folder: calibre copies the plugin
+  # into its own folder, and a zip left in 'tools' would be packed into the package by AU.
+  fileFullPath   = Join-Path $env:TEMP "chocolatey\$env:ChocolateyPackageName\$env:ChocolateyPackageVersion\FanFicFarePlugin.zip"
   validExitCodes = @(0)
 }
 
