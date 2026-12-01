@@ -13,7 +13,9 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $release = Get-GitHubReleaseAsset -Repository $repository -AssetPattern '^64Gram-setup-x64[.-]v?[\d.]+\.exe$'
+    # Inno Setup installer: '64Gram-x64.<v>.exe' since 1.2.8, '64Gram-setup-x64.<v>.exe' before.
+    # Not '64Gram_<v>_x64.zip', the portable version.
+    $release = Get-GitHubReleaseAsset -Repository $repository -AssetPattern '^64Gram-(setup-)?x64[.-]v?[\d.]+\.exe$'
     if (!$release) { return 'ignore' }
 
     $Latest = @{ URL64 = $release.Url; Version = $release.Version }
