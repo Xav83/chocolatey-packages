@@ -1,10 +1,10 @@
 ﻿$ErrorActionPreference = 'Stop'
 
 $packageName = 'mgba'
-$url32       = 'https://github.com/mgba-emu/mgba/releases/download/0.9.2/mGBA-0.9.2-win32-installer.exe'
-$url64       = 'https://github.com/mgba-emu/mgba/releases/download/0.9.2/mGBA-0.9.2-win64-installer.exe'
-$checksum32  = '974ea1f358077761e4488898fba620d7e12dce7911d6f0c051d4071822c23183'
-$checksum64  = 'd7b7fcf239e3c487c2250782ef896156bf3c44c009f9236afb59268c7684c61d'
+$url32       = 'https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-win32-installer.exe'
+$url64       = 'https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-win64-installer.exe'
+$checksum32  = '90b19d1d8871e306133c6d428e2c78a9670746815894f370e0e616a7373083d3'
+$checksum64  = 'edd0454b8fe69f20dc2f0b47f2cfc32a14e3848550762ffbb3d782e649669c6b'
 
 $packageArgs = @{
   packageName    = $packageName
