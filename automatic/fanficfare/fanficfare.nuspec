@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>fanficfare</id>
     <title>FanFicFare</title>
-    <version>4.15.0</version>
+    <version>4.63.0</version>
     <authors>JimmXinu</authors>
     <owners>Xav83</owners>
     <summary>FanFicFare is a tool for making eBooks from stories on fanfiction and other web sites.</summary>

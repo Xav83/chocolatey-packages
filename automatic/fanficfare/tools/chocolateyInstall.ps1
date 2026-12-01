@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$url64       = ''
-$checksum64  = ''
+$url64       = 'https://github.com/JimmXinu/FanFicFare/releases/download/v4.63.0/FanFicFarePlugin-v4.63.0.zip'
+$checksum64  = '76bab1c2813a46a1e2838535ca5cb20987fdbdcc409d13c0dcc9d8d3254ccbe6'
 
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
