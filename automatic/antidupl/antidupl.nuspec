@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>antidupl</id>
     <title>AntiDupl</title>
-    <version>2.3.10</version>
+    <version>2.3.13</version>
     <authors>ermig1979</authors>
     <owners>Xav83</owners>
     <summary>A program to search similar and defect pictures on the disk</summary>
@@ -21,6 +21,10 @@ In addition, the program can find images with some types of defects.
 
 AntiDupl.NET program is free and open-source software.
 It is simple to use, has high speed and accuracy of work, supports Russian, Byelorussian, German and English interface.
+
+## Package notes
+
+The program is unpacked into the package folder. Start it from the Start menu ("AntiDupl") or with the `antidupl` command.
     </description>
     <projectUrl>https://ermig1979.github.io/AntiDupl/english/index.html</projectUrl>
     <tags>graphic deduplication image</tags>

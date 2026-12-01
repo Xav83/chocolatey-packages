@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$url64       = ''
-$checksum64  = ''
+$url64       = 'https://github.com/ermig1979/AntiDupl/releases/download/v2.3.13/AntiDupl.NET-2.3.13.zip'
+$checksum64  = 'b332df85b2850d872d325bc89ac65dfbe549d009a90fbad70015ef068f368509'
 
 $toolsDir   = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $installDir = Join-Path $toolsDir 'AntiDupl'
