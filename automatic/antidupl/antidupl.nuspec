@@ -33,6 +33,10 @@ It is simple to use, has high speed and accuracy of work, supports Russian, Byel
     <bugTrackerUrl>https://github.com/ermig1979/AntiDupl/issues</bugTrackerUrl>
     <projectSourceUrl>https://github.com/ermig1979/AntiDupl</projectSourceUrl>
     <packageSourceUrl>https://github.com/Xav83/chocolatey-packages/tree/develop/automatic/antidupl</packageSourceUrl>
+    <dependencies>
+      <!-- AntiDupl.NET.WinForms.runtimeconfig.json: net10.0, Microsoft.WindowsDesktop.App -->
+      <dependency id="dotnet-10.0-desktopruntime" version="10.0.0" />
+    </dependencies>
   </metadata>
   <files>
     <file src="tools\**" target="tools" />
