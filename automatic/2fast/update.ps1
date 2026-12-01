@@ -1,6 +1,7 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/2fast-team/2fast/releases'
+$repository = '2fast-team/2fast'
 
 function global:au_SearchReplace {
     @{
@@ -12,20 +13,18 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $releases_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
-    $release_tag_url = "https://github.com" + ($releases_page.Links.Href -match "/tag/" | Select-Object -First 1)
+    # Zip with the msixbundle and its Install.ps1: 'Project2FA.UWP_<v>_StoreInstaller.zip' for
+    # releases, 'Project2FA.UWP_<v>_RC2.zip', '..._Preview1.zip'... for pre-releases.
+    # Preview and RC tags ('v1.5.2-preview1', 'v1.5.2-rc2') are accepted: they are published as
+    # Chocolatey pre-release versions, so 'choco install 2fast' keeps installing the latest release.
+    # (Versions published before the move to the helper are spelled '-preiew': the old script
+    # removed every 'v' of the tag.)
+    $release = Get-GitHubReleaseAsset -Repository $repository -AssetPattern '^Project2FA\.UWP_[\d.]+_\w+\.zip$' `
+        -TagPattern '^v?\d+(\.\d+)+(-(preview|rc)\d*)?$'
+    if (!$release) { return 'ignore' }
 
-    $expanded_assets_url = $release_tag_url -replace "/tag/","/expanded_assets/"
-    $assets_page = Invoke-WebRequest -Uri $expanded_assets_url -UseBasicParsing
-
-    $re  = "Project2FA.UWP_.+.zip"
-
-    $url = $assets_page.Links.Href -match $re | Select-Object -First 1
-
-    $version = ($url -split '/' | Select-Object -Last 1 -Skip 1) -replace 'v',''
-    $url64 = 'https://github.com' + $url
-
-    $Latest = @{ URL64 = $url64; Version = $version }
+    $Latest = @{ URL64 = $release.Url; Version = $release.Version }
+    Set-ReleaseChecksum -Latest $Latest -Release $release -Arch 64
     return $Latest
 }
 
