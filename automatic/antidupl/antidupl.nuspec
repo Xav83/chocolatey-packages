@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>antidupl</id>
     <title>AntiDupl</title>
-    <version>2.3.13</version>
+    <version>2.3.13.20261201</version>
     <authors>ermig1979</authors>
     <owners>Xav83</owners>
     <summary>A program to search similar and defect pictures on the disk</summary>
