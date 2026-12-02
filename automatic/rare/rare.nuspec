@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>rare</id>
     <title>Rare</title>
-    <version>1.8.9</version>
+    <version>1.12.0.237</version>
     <authors>Dummerle</authors>
     <owners>Xav83</owners>
     <summary>GUI for legendary. An Epic Games Launcher open source alternative</summary>
