@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>flipflip</id>
     <title>FlipFlip</title>
-    <version>3.2.2</version>
+    <version>3.2.2.20261202</version>
     <authors>ififfy</authors>
     <owners>Xav83</owners>
     <summary>Random slideshow of local images.</summary>
