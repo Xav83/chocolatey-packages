@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>aemulusmodmanager</id>
     <title>Aemulus Package Manager</title>
-    <version>6.1.2</version>
+    <version>6.6.0</version>
     <authors>TekkaGB</authors>
     <owners>Xav83</owners>
     <summary>The Mod package manager made specifically for Persona 4 Golden on PC, Persona 3 FES, Persona 5, and Persona 5 Strikers.</summary>
