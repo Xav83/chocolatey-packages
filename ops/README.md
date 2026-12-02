@@ -26,3 +26,11 @@ function global:au_GetLatest {
 ```
 
 `Set-ReleaseChecksum` copies the SHA256 digest GitHub shows for the asset into `$Latest`, so AU can verify the download against it. Assets without a digest are downloaded and checksummed by AU as before.
+
+Releases flagged as **pre-releases** on GitHub are published as Chocolatey pre-releases, so `choco install` keeps installing the latest stable version (only `--pre` gets them):
+
+- When the tag is a plain version (`v0.4.198`), `-pre` is appended: `0.4.198-pre`. Use `-PrereleaseLabel` to change the suffix (letters and digits only).
+- When the tag already has a suffix (`v2.0.0-beta3`, accepted through `-TagPattern`), the version is kept as is.
+- The result's `Prerelease` field is `$true` in both cases. Pass `-SkipPrerelease` to ignore pre-releases and get the newest stable release instead.
+
+The helper only sees the first page of releases (the 10 newest), so `-MaxReleases` above 10 has no effect.

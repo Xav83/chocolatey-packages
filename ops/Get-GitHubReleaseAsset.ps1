@@ -13,10 +13,16 @@ function global:Get-GitHubReleaseAsset {
         such as 'v4.x.x', nightlies, release candidates...) are skipped, and so are
         releases that do not ship an asset matching AssetPattern (yet).
 
-        Returns a hashtable @{ Version; Url; Tag; Checksum; ChecksumType } for the first match,
-        or $null. Checksum is the SHA256 digest GitHub shows for the asset (assets uploaded since
-        mid-2025 have one); it is empty when GitHub has no digest, in which case AU computes the
+        Returns a hashtable @{ Version; Url; Tag; Prerelease; Checksum; ChecksumType } for the first
+        match, or $null. Checksum is the SHA256 digest GitHub shows for the asset (assets uploaded
+        since mid-2025 have one); it is empty when GitHub has no digest, in which case AU computes the
         checksum by downloading the file, as usual. Pass the result to Set-ReleaseChecksum to use it.
+
+        Releases flagged as pre-releases on GitHub are returned as Chocolatey pre-releases: when the
+        tag has no suffix of its own ('v0.4.198'), '-<PrereleaseLabel>' is appended to the version
+        ('0.4.198-pre'), so 'choco install' keeps installing the latest stable version. A tag that
+        already has a suffix ('v2.0.0-beta3') is kept as is. Prerelease is $true in both cases.
+        Pass -SkipPrerelease to ignore pre-releases and get the newest stable release instead.
 
     .EXAMPLE
         $release = Get-GitHubReleaseAsset -Repository 'setvisible/ArrowDL' -AssetPattern '^ArrowDL_x64_Setup\.exe$'
@@ -36,7 +42,14 @@ function global:Get-GitHubReleaseAsset {
         [string] $TagPattern = '^v?\d+(\.\d+)+$',
 
         # Maximum number of releases to inspect, newest first.
-        [int] $MaxReleases = 10
+        [int] $MaxReleases = 10,
+
+        # Ignore the releases flagged as pre-releases on GitHub, and those whose version has a suffix.
+        [switch] $SkipPrerelease,
+
+        # Suffix added to the version of a GitHub pre-release whose tag has none ('0.4.198' -> '0.4.198-pre').
+        # Must be alphanumeric (SemVer 1, as Chocolatey expects).
+        [ValidatePattern('^[A-Za-z][A-Za-z0-9]*$')] [string] $PrereleaseLabel = 'pre'
     )
 
     $releases_url = "https://github.com/$Repository/releases"
@@ -44,13 +57,23 @@ function global:Get-GitHubReleaseAsset {
 
     $tag_prefix = "/$Repository/releases/tag/"
     $tags = @()
+    $tag_hrefs = @{}
     foreach ($href in $releases_page.Links.Href) {
         if (!$href -or !$href.StartsWith($tag_prefix, [StringComparison]::OrdinalIgnoreCase)) { continue }
         $tag = [Uri]::UnescapeDataString($href.Substring($tag_prefix.Length))
-        if (($tag -match $TagPattern) -and ($tags -notcontains $tag)) { $tags += $tag }
+        if (($tag -match $TagPattern) -and ($tags -notcontains $tag)) { $tags += $tag; $tag_hrefs[$tag] = $href }
     }
 
     foreach ($tag in ($tags | Select-Object -First $MaxReleases)) {
+        $version = $tag -replace '^v', ''
+        $github_prerelease = Test-GitHubPrerelease -Html $releases_page.Content -Href $tag_hrefs[$tag]
+        $prerelease = $github_prerelease -or ($version -match '-')
+        if ($prerelease -and $SkipPrerelease) {
+            Write-Host "Skipping $Repository $tag`: pre-release (-SkipPrerelease)."
+            continue
+        }
+        if ($github_prerelease -and ($version -notmatch '-')) { $version += "-$PrereleaseLabel" }
+
         $assets_url = "https://github.com/$Repository/releases/expanded_assets/$([Uri]::EscapeDataString($tag))"
         $assets_page = Invoke-WebRequest -Uri $assets_url -UseBasicParsing
 
@@ -61,9 +84,10 @@ function global:Get-GitHubReleaseAsset {
                 $url = if ($href.StartsWith('http')) { $href } else { 'https://github.com' + $href }
                 $checksum = Get-GitHubAssetDigest -Html $assets_page.Content -Href $href
                 return @{
-                    Version      = ($tag -replace '^v', '')
+                    Version      = $version
                     Url          = $url
                     Tag          = $tag
+                    Prerelease   = $prerelease
                     Checksum     = $checksum
                     ChecksumType = $(if ($checksum) { 'sha256' } else { '' })
                 }
@@ -71,8 +95,40 @@ function global:Get-GitHubReleaseAsset {
         }
     }
 
-    Write-Host "WARNING: No release of $Repository with a tag matching '$TagPattern' and an asset matching '$AssetPattern' among the $MaxReleases latest releases."
+    # The releases page lists the 10 newest releases only, so at most 10 are checked.
+    $checked = @($tags | Select-Object -First $MaxReleases).Count
+    Write-Host "WARNING: No release of $Repository with a tag matching '$TagPattern' and an asset matching '$AssetPattern' among the $checked release(s) checked (newest first, first page of releases only)."
     return $null
+}
+
+function global:Test-GitHubPrerelease {
+    <#
+    .SYNOPSIS
+        Tells whether a release is flagged as a pre-release on a GitHub releases page.
+    .DESCRIPTION
+        On the releases page, GitHub shows a 'Pre-release' label right after the release title,
+        which links to the tag. Looks for that label between the release's tag link and the next
+        link to another tag. Only GitHub's label markup is matched, not text from the release notes.
+    #>
+    param([string] $Html, [string] $Href)
+
+    if (!$Html -or !$Href) { return $false }
+    $links = [regex]::Matches($Html, 'href="([^"]*/releases/tag/[^"]+)"')
+    $start = -1
+    $end = $Html.Length
+    foreach ($link in $links) {
+        $value = $link.Groups[1].Value
+        if ($start -lt 0) {
+            if ($value -eq $Href) { $start = $link.Index }
+        } elseif ($value -ne $Href) {
+            $end = $link.Index
+            break
+        }
+    }
+    if ($start -lt 0) { return $false }
+
+    $section = $Html.Substring($start, $end - $start)
+    return $section -match 'class="Label Label--warning[^"]*">\s*Pre-release\s*</span>'
 }
 
 function global:Get-GitHubAssetDigest {
