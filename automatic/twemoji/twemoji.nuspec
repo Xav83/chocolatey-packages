@@ -22,6 +22,10 @@ A color and B W emoji SVG-OpenType / SVGinOT font built from the Twitter Emoji f
     <bugTrackerUrl>https://github.com/13rac1/twemoji-color-font/issues</bugTrackerUrl>
     <projectSourceUrl>https://github.com/13rac1/twemoji-color-font</projectSourceUrl>
     <packageSourceUrl>https://github.com/Xav83/chocolatey-packages/tree/develop/automatic/twemoji</packageSourceUrl>
+    <dependencies>
+      <!-- Install-ChocolateyFont / Uninstall-ChocolateyFont -->
+      <dependency id="chocolatey-font-helpers.extension" version="0.0.4" />
+    </dependencies>
   </metadata>
   <files>
     <file src="tools\**" target="tools" />
