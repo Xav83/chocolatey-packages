@@ -14,7 +14,7 @@ DOSBox-X is a cross-platform DOS emulator based on the DOSBox project (https://w
 
 Like DOSBox, it emulates a PC necessary for running many MS-DOS games and applications that simply cannot be run on modern PCs and operating systems. However, while the main focus of DOSBox is for running DOS games, DOSBox-X goes much further than this. Started as a fork of the DOSBox project, it retains compatibility with the wide base of DOS games and DOS gaming DOSBox was designed for. But it is also a platform for running DOS applications, including emulating the environments to run Windows 3.x, 9x and ME and software written for those versions of Windows.
     </description>
-    <projectUrl>http://dosbox-x.com/</projectUrl>
+    <projectUrl>https://dosbox-x.com/</projectUrl>
     <tags>dosbox dosbox-x dos emulator</tags>
     <iconUrl>https://cdn.jsdelivr.net/gh/joncampbell123/dosbox-x@78c022931f0ad9e567bcaaefc155fc428d9bdc7e/contrib/icons/dosbox-x.svg</iconUrl>
     <copyright>Copyright (c) Jonathan Campbell and the DOSBox-X contributors</copyright>
