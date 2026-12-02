@@ -1,6 +1,7 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/cairoshell/cairoshell/releases'
+$repository = 'cairoshell/cairoshell'
 
 function global:au_SearchReplace {
     @{
@@ -14,20 +15,19 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $releases_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
-    $release_tag_url = "https://github.com" + ($releases_page.Links.Href -match "/tag/" | Select-Object -First 1)
+    # 64-bit installer: 'CairoSetup_64bit.exe' (no version in the name: the version comes from the tag)
+    $release64 = Get-GitHubReleaseAsset -Repository $repository -AssetPattern '^CairoSetup_64bit\.exe$'
+    if (!$release64) { return 'ignore' }
 
-    $expanded_assets_url = $release_tag_url -replace "/tag/","/expanded_assets/"
-    $assets_page = Invoke-WebRequest -Uri $expanded_assets_url -UseBasicParsing
+    # 32-bit installer from the same release: 'CairoSetup_32bit.exe'
+    $release32 = Get-GitHubReleaseAsset -Repository $repository -MaxReleases 1 `
+        -TagPattern ('^' + [regex]::Escape($release64.Tag) + '$') `
+        -AssetPattern '^CairoSetup_32bit\.exe$'
+    if (!$release32) { return 'ignore' }
 
-    $re  = "CairoSetup_(32|64)bit.exe$"
-    $url = $assets_page.Links.Href -match $re | Select-Object -First 2
-
-    $version = ($url[0] -split '/' | Select-Object -Last 1 -Skip 1) -replace 'v',''
-    $url32 = 'https://github.com' + $url[0]
-    $url64 = 'https://github.com' + $url[1]
-
-    $Latest = @{ URL32 = $url32; URL64 = $url64; Version = $version }
+    $Latest = @{ URL32 = $release32.Url; URL64 = $release64.Url; Version = $release64.Version }
+    Set-ReleaseChecksum -Latest $Latest -Release $release32 -Arch 32
+    Set-ReleaseChecksum -Latest $Latest -Release $release64 -Arch 64
     return $Latest
 }
 
