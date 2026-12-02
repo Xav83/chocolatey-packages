@@ -8,7 +8,7 @@
     <version>15.1.0</version>
     <authors>13rac1</authors>
     <owners>Xav83</owners>
-    <summary>Twitter Unicode 13.1 emoji color OpenType-SVG font for Linux/MacOS/Windows</summary>
+    <summary>Twitter emoji color OpenType-SVG font for Windows</summary>
     <description>
 A color and B&amp;W emoji SVG-OpenType / SVGinOT font built from the Twitter Emoji for Everyone artwork with support for ZWJ, skin tone diversity and country flags.
 
@@ -19,7 +19,7 @@ A color and B&amp;W emoji SVG-OpenType / SVGinOT font built from the Twitter Emo
 - Uninstalling the package removes the font.
 </description>
     <projectUrl>https://github.com/13rac1/twemoji-color-font</projectUrl>
-    <tags>emoji linux font monospace-font svginot color-emoji twitter-emoji color-font opentype-svg-fonts </tags>
+    <tags>emoji font svginot color-emoji twitter-emoji color-font opentype-svg-fonts</tags>
     <!--<iconUrl>https://raw.githubusercontent.com/manga-download/hakuneko/master/res/icns/logo_128.png</iconUrl>-->
     <copyright>Copyright (c) Brad Erickson (13rac1) and contributors</copyright>
     <licenseUrl>https://github.com/13rac1/twemoji-color-font/blob/master/LICENSE.md</licenseUrl>
