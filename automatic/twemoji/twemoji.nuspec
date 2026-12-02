@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>twemoji</id>
     <title>Twitter Color Emoji SVGinOT Font</title>
-    <version>15.1.0</version>
+    <version>15.1.0.20261202</version>
     <authors>13rac1</authors>
     <owners>Xav83</owners>
     <summary>Twitter emoji color OpenType-SVG font for Windows</summary>
