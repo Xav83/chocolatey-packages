@@ -11,16 +11,16 @@
     <summary>Twitter Unicode 13.1 emoji color OpenType-SVG font for Linux/MacOS/Windows</summary>
     <description>
 A color and B W emoji SVG-OpenType / SVGinOT font built from the Twitter Emoji for Everyone artwork with support for ZWJ, skin tone diversity and country flags.    </description>
-    <projectUrl>https://github.com/eosrei/twemoji-color-font</projectUrl>
+    <projectUrl>https://github.com/13rac1/twemoji-color-font</projectUrl>
     <tags>emoji linux font monospace-font svginot color-emoji twitter-emoji color-font opentype-svg-fonts </tags>
     <!--<iconUrl>https://raw.githubusercontent.com/manga-download/hakuneko/master/res/icns/logo_128.png</iconUrl>-->
     <copyright>Copyright (c) Brad Erickson (13rac1) and contributors</copyright>
-    <licenseUrl>https://github.com/eosrei/twemoji-color-font/blob/master/LICENSE.md</licenseUrl>
+    <licenseUrl>https://github.com/13rac1/twemoji-color-font/blob/master/LICENSE.md</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
-    <releaseNotes>[Package Release Notes](https://github.com/eosrei/twemoji-color-font/releases)</releaseNotes>
-    <docsUrl>https://github.com/eosrei/twemoji-color-font#examples</docsUrl>
-    <bugTrackerUrl>https://github.com/eosrei/twemoji-color-font/issues</bugTrackerUrl>
-    <projectSourceUrl>https://github.com/eosrei/twemoji-color-font</projectSourceUrl>
+    <releaseNotes>[Package Release Notes](https://github.com/13rac1/twemoji-color-font/releases)</releaseNotes>
+    <docsUrl>https://github.com/13rac1/twemoji-color-font#examples</docsUrl>
+    <bugTrackerUrl>https://github.com/13rac1/twemoji-color-font/issues</bugTrackerUrl>
+    <projectSourceUrl>https://github.com/13rac1/twemoji-color-font</projectSourceUrl>
     <packageSourceUrl>https://github.com/Xav83/chocolatey-packages/tree/develop/automatic/twemoji</packageSourceUrl>
   </metadata>
   <files>
