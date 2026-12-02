@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>unofficial-google-docs-client</id>
     <title>Google Docs (Unofficial)</title>
-    <version>2022.6.1</version>
+    <version>2022.12.1</version>
     <authors>Comp-Labs</authors>
     <owners>Xav83</owners>
     <summary>Google Docs Desktop App made with :electron:. Includes Google Docs, Sheets, Slides, Forms, and Drive.</summary>
