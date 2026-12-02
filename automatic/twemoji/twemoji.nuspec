@@ -10,7 +10,14 @@
     <owners>Xav83</owners>
     <summary>Twitter Unicode 13.1 emoji color OpenType-SVG font for Linux/MacOS/Windows</summary>
     <description>
-A color and B W emoji SVG-OpenType / SVGinOT font built from the Twitter Emoji for Everyone artwork with support for ZWJ, skin tone diversity and country flags.    </description>
+A color and B&amp;W emoji SVG-OpenType / SVGinOT font built from the Twitter Emoji for Everyone artwork with support for ZWJ, skin tone diversity and country flags.
+
+## Package notes
+
+- The font is installed for all users as **Twitter Color Emoji SVGinOT** (`TwitterColorEmoji-SVGinOT.ttf` in the Windows Fonts folder). It does not replace the Windows emoji font (Segoe UI Emoji): select it in the applications where you want it.
+- The color SVG glyphs are only shown by applications that support OpenType-SVG fonts, such as Firefox. Other applications show the black and white fallback glyphs.
+- Uninstalling the package removes the font.
+</description>
     <projectUrl>https://github.com/13rac1/twemoji-color-font</projectUrl>
     <tags>emoji linux font monospace-font svginot color-emoji twitter-emoji color-font opentype-svg-fonts </tags>
     <!--<iconUrl>https://raw.githubusercontent.com/manga-download/hakuneko/master/res/icns/logo_128.png</iconUrl>-->
