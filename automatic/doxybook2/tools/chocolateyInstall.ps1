@@ -1,10 +1,10 @@
 ﻿$ErrorActionPreference = 'Stop'
 
 $packageName = $env:ChocolateyPackageName
-$url32       = 'https://github.com/matusnovak/doxybook2/releases/download/v1.3.6/doxybook2-windows-win32-v1.3.6.zip'
-$url64       = 'https://github.com/matusnovak/doxybook2/releases/download/v1.3.6/doxybook2-windows-win64-v1.3.6.zip'
-$checksum32  = 'ed8cfd0581201557c1397edbf08fc28c7336041e9f662356275e443e7a8b727d'
-$checksum64  = 'ebbd0b7d717d5740e9a8ea478664a7254f01f35a99d9a86a102ccb616837a6fa'
+$url32       = 'https://github.com/matusnovak/doxybook2/releases/download/v1.5.0/doxybook2-windows-win32-v1.5.0.zip'
+$url64       = 'https://github.com/matusnovak/doxybook2/releases/download/v1.5.0/doxybook2-windows-win64-v1.5.0.zip'
+$checksum32  = 'e4e07ff93d1771d70ff7f3fc71914b0be4f3fc8243885da168adfedd65336038'
+$checksum64  = 'a0f25d85183db729fa76149129f3fbed55eec6a406ed38d1a7c04a9d000636e2'
 
 $packageArgs = @{
   packageName    = $packageName
