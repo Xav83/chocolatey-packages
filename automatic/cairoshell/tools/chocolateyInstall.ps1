@@ -1,10 +1,10 @@
 ﻿$ErrorActionPreference = 'Stop'
 
 $packageName = 'cairoshell'
-$url32       = 'https://github.com/cairoshell/cairoshell/releases/download/v0.4.164/CairoSetup_32bit.exe'
-$url64       = 'https://github.com/cairoshell/cairoshell/releases/download/v0.4.164/CairoSetup_64bit.exe'
-$checksum32  = 'facfa69ff6a288c9e66693ab1fad9dccbf3bcbb824378178235d0f97f72c6a54'
-$checksum64  = 'dd96c128f20b8a0268fda035afdd233286435d6fbd23843563450c8ebffc3da8'
+$url32       = 'https://github.com/cairoshell/cairoshell/releases/download/v0.4.434/CairoSetup_32bit.exe'
+$url64       = 'https://github.com/cairoshell/cairoshell/releases/download/v0.4.434/CairoSetup_64bit.exe'
+$checksum32  = '483ac0d69dbae4d96c6a74a27b6b9faa1e40e3c1c016fd9022edfa4509b9d94c'
+$checksum64  = 'dc22970c3b80af4298aab1a664f0785fcef906adb0eb897a14d814916d0625c5'
 
 $packageArgs = @{
   packageName    = $packageName
