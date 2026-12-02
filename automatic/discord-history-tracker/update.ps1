@@ -1,6 +1,7 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/chylex/Discord-History-Tracker/releases'
+$repository = 'chylex/Discord-History-Tracker'
 
 function global:au_SearchReplace {
     @{
@@ -12,25 +13,17 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $releases_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
-    $release_tag_url = "https://github.com" + ($releases_page.Links.Href -match "/tag/" | Select-Object -First 1)
+    # Windows build of the desktop app: 'win-x64.zip' (no version in the name: the version comes from
+    # the tag), self-contained. Not 'portable.zip', which needs the ASP.NET Core Runtime installed.
+    $release = Get-GitHubReleaseAsset -Repository $repository -AssetPattern '^win-x64\.zip$'
+    if (!$release) { return 'ignore' }
 
-    $expanded_assets_url = $release_tag_url -replace "/tag/","/expanded_assets/"
-    $assets_page = Invoke-WebRequest -Uri $expanded_assets_url -UseBasicParsing
+    # Tags like 'v47.4' are published as '47.4.0', as Chocolatey normalizes versions to 3 parts.
+    $version = $release.Version
+    if ($version -match '^\d+\.\d+$') { $version += '.0' }
 
-    $re  = "win-x64.zip"
-
-    $url = $assets_page.Links.Href -match $re | Select-Object -First 1
-
-    $version = ($url -split '/' | Select-Object -Last 1 -Skip 1) -replace 'v',''
-    $charCount = ($version.ToCharArray() | Where-Object {$_ -eq '.'} | Measure-Object).Count
-    if ($charCount -eq 1)
-    {
-        $version = $version + ".0"
-    }
-    $url64 = 'https://github.com' + $url
-
-    $Latest = @{ URL64 = $url64; Version = $version }
+    $Latest = @{ URL64 = $release.Url; Version = $version }
+    Set-ReleaseChecksum -Latest $Latest -Release $release -Arch 64
     return $Latest
 }
 
