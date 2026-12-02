@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>hopsan</id>
     <title>hopsan</title>
-    <version>2.20.0</version>
+    <version>2.24.4</version>
     <authors>Hopsan</authors>
     <owners>Xav83</owners>
     <summary>Hopsan is a free multi-domain system simulation tool developed at the division of Fluid and mechatronic systems at Linköping university.</summary>
