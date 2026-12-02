@@ -1,6 +1,7 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/Hopsan/hopsan/releases'
+$repository = 'Hopsan/hopsan'
 
 function global:au_SearchReplace {
     @{
@@ -12,20 +13,13 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $releases_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
-    $release_tag_url = "https://github.com" + ($releases_page.Links.Href -match "/tag/" | Select-Object -First 1)
+    # Installer bundling the compiler: 'Hopsan-<v>-win64-with_compiler-installer.exe'. The default
+    # tag pattern skips the other tags, such as 'v2.24.1-flathub' or 'v2.23.1h'.
+    $release = Get-GitHubReleaseAsset -Repository $repository -AssetPattern '^Hopsan-[\d.]+-win64-with_compiler-installer\.exe$'
+    if (!$release) { return 'ignore' }
 
-    $expanded_assets_url = $release_tag_url -replace "/tag/","/expanded_assets/"
-    $assets_page = Invoke-WebRequest -Uri $expanded_assets_url -UseBasicParsing
-
-    $re  = "Hopsan-.+-win64-with_compiler-installer.exe"
-    $url = $assets_page.Links.Href -match $re | Select-Object -First 1
-
-    $version = ($url -split '/' | Select-Object -Last 1 -Skip 1) -replace 'v',''
-
-    $url64 = 'https://github.com' + $url
-
-    $Latest = @{ URL64 = $url64; Version = $version }
+    $Latest = @{ URL64 = $release.Url; Version = $release.Version }
+    Set-ReleaseChecksum -Latest $Latest -Release $release -Arch 64
     return $Latest
 }
 
