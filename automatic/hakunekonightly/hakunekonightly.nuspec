@@ -17,7 +17,7 @@ It is not meant to be a mass downloader to stock up thousands of chapters that a
     </description>
     <projectUrl>https://hakuneko.download</projectUrl>
     <tags>anime manga novel-downloader novel manga-reader manga-downloader anime-downloader</tags>
-    <iconUrl>https://raw.githubusercontent.com/manga-download/hakuneko/master/res/icns/logo_128.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/manga-download/hakuneko@128f3c771c7d50bf4eec19638d480f133469eca8/res/icns/logo_128.png</iconUrl>
     <copyright>Released into the public domain by the HakuNeko contributors</copyright>
     <licenseUrl>https://github.com/manga-download/hakuneko/blob/master/UNLICENSE</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
