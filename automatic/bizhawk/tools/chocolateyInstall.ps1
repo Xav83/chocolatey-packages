@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$url64       = 'https://github.com/TASVideos/BizHawk/releases/download/2.6.3/BizHawk-2.6.3-win-x64.zip'
-$checksum64  = '374076fbbd53c65cce6aea670f516050084b881e025e2ff5b9b0df54fd0dcc41'
+$url64       = 'https://github.com/TASEmulators/BizHawk/releases/download/2.11.1/BizHawk-2.11.1-win-x64.zip'
+$checksum64  = 'dd7cbd5e205b09c5bce6afabc4f8aa525acc0bbeb9753b198a8db3fe6a5e5717'
 
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
