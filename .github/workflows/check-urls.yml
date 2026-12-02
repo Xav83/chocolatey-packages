@@ -47,9 +47,10 @@ jobs:
               open(f'_linkcheck/{name}.nuspec.txt', 'w', encoding='utf-8').write(text)
           PY
 
-      # Most URLs (~300) are github.com pages: sent at lychee's default pace (10 at a time, every
-      # 50 ms), GitHub answers a random handful of them with 503. Requests to the same host are
-      # therefore spaced out (~5 min for github.com), and failed ones retried after 10 s.
+      # GitHub answers anonymous requests for file pages ('github.com/<owner>/<repo>/blob/...',
+      # mostly LICENSE and README links) with random 503s, even one request at a time and after
+      # retries. These links are checked on raw.githubusercontent.com instead, which serves the
+      # same file and fails (404) the same way when it's gone.
       - name: Check URLs
         id: lychee
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
@@ -57,8 +58,7 @@ jobs:
           args: >-
             --no-progress
             --max-concurrency 8
-            --host-concurrency 2
-            --host-request-interval 1s
+            --remap '^https://github\.com/([^/]+)/([^/]+)/blob/(.+)$ https://raw.githubusercontent.com/${1}/${2}/${3}'
             --max-retries 3
             --retry-wait-time 10
             --timeout 30
