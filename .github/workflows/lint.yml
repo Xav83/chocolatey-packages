@@ -70,6 +70,59 @@ jobs:
         if: always()
         run: python3 ops/test_package_scripts.py
 
+  # Builds every package with 'choco pack', as AppVeyor does before pushing, with the validation
+  # rules of the community repository (chocolatey-community-validation extension, e.g. CPMR0076:
+  # no raw GitHub icon URL). A package that would fail on AppVeyor fails here, on the commit that
+  # broke it, or as soon as a new validation rule is released. All packages are built (about a
+  # minute).
+  # Locally: choco pack automatic\<package>\<package>.nuspec
+  build:
+    name: Package builds (choco pack)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false   # nothing is pushed: no Git credential on disk
+
+      # Latest versions on purpose, not pinned: AppVeyor upgrades Chocolatey on every build
+      # (.appveyor.yml), and the validation rules follow the community repository's moderation, so
+      # a new rule shows up here as soon as it's released. The versions used are printed, to tell
+      # such a failure from a change in the repository.
+      - name: Install Chocolatey and the validation rules
+        shell: pwsh
+        run: |
+          choco upgrade chocolatey -y --no-progress
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          choco install chocolatey-community-validation.extension -y --no-progress
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          choco list --limit-output | Select-String '^chocolatey(-community-validation\.extension)?\|'
+
+      - name: Build packages
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'packages'
+          New-Item -ItemType Directory -Force $out | Out-Null
+          $nuspecs = Get-ChildItem automatic/*/*.nuspec
+          $failed = 0
+
+          foreach ($nuspec in $nuspecs) {
+              $output = choco pack $nuspec.FullName --output-directory $out 2>&1
+              if ($LASTEXITCODE -eq 0) { continue }
+
+              $failed++
+              # Annotations need the path relative to the repository root, with '/'
+              $path = (Resolve-Path -Relative $nuspec.FullName) -replace '\\', '/' -replace '^\./', ''
+              $errors = @($output | Where-Object { "$_" -match 'ERROR|CPM[A-Z]*\d+' } | ForEach-Object { "$_".Trim() })
+              $message = if ($errors) { $errors -join ' ' } else { "choco pack failed (exit code $LASTEXITCODE)" }
+              # GitHub annotation: shows the problem on the nuspec in the commit / pull request view
+              Write-Output "::error file=$path,title=choco pack::$message"
+              Write-Output "----- $path"
+              $output | ForEach-Object { Write-Output "$_" }
+          }
+
+          Write-Output "$($nuspecs.Count) packages checked, $failed failed to build."
+          if ($failed) { exit 1 }
+
   # Python scripts (scripts/, ops/): formatting with black and linting with ruff (settings in
   # ruff.toml), with the versions pinned in requirements.txt. Locally: make lint / make format.
   python:

@@ -117,6 +117,7 @@ Every push and pull request runs these checks with GitHub Actions ([`lint.yml`](
 | --- | --- | --- |
 | PowerShell | PSScriptAnalyzer on all PowerShell scripts ([settings](PSScriptAnalyzerSettings.psd1)) | `Invoke-ScriptAnalyzer -Path . -Recurse -Settings ./PSScriptAnalyzerSettings.psd1` |
 | Package checks | Nuspec fields, ids and versions; the package table of this README; `au_SearchReplace` patterns matching their files | `python ops/test_nuspecs.py` and `python ops/test_package_scripts.py` |
+| Package builds | Every package builds with `choco pack`, with the community repository's validation rules (`chocolatey-community-validation.extension`), as AppVeyor builds it before pushing | `choco pack automatic\<package>\<package>.nuspec` |
 | Python | black and ruff on `scripts/` and `ops/` ([settings](ruff.toml)) | `make lint` |
 | Spelling | codespell on the whole repository ([settings](.codespellrc)) | `codespell` |
 | Workflows | actionlint on the GitHub Actions workflows | `docker build -t actionlint .github/actionlint` then `docker run --rm -v "${PWD}:/repo" -w /repo actionlint` |
