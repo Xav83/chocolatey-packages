@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>magpie</id>
     <title>MAGPIE</title>
-    <version>0.9.1</version>
+    <version>0.13.0</version>
     <authors>Blinue</authors>
     <owners>Xav83</owners>
     <summary>Magpie magnifies any window to fullscreen with a handful of algorithms/filter</summary>
