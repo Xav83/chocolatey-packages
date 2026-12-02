@@ -1,6 +1,8 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/eosrei/twemoji-color-font/releases'
+# The repository moved from eosrei/twemoji-color-font: use the new name, the helper matches it in the links.
+$repository = '13rac1/twemoji-color-font'
 
 function global:au_SearchReplace {
     @{
@@ -12,20 +14,14 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $releases_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
-    $release_tag_url = "https://github.com" + ($releases_page.Links.Href -match "/tag/" | Select-Object -First 1)
+    # Windows build of the font: 'TwitterColorEmoji-SVGinOT-Win-<v>.zip' (a font: one build for all
+    # architectures, so the package only has a 32-bit URL)
+    $release = Get-GitHubReleaseAsset -Repository $repository -AssetPattern '^TwitterColorEmoji-SVGinOT-Win-[\d.]+\.zip$'
+    if (!$release) { return 'ignore' }
 
-    $expanded_assets_url = $release_tag_url -replace "/tag/","/expanded_assets/"
-    $assets_page = Invoke-WebRequest -Uri $expanded_assets_url -UseBasicParsing
-
-    $re  = "TwitterColorEmoji-SVGinOT-Win-.+.zip"
-    $url = $assets_page.Links.Href -match $re | Select-Object -First 1
-
-    $version = ($url -split '/' | Select-Object -Last 1 -Skip 1) -replace 'v',''
-    $url32 = 'https://github.com' + $url
-
-    $Latest = @{ URL32 = $url32; Version = $version }
+    $Latest = @{ URL32 = $release.Url; Version = $release.Version }
+    Set-ReleaseChecksum -Latest $Latest -Release $release -Arch 32
     return $Latest
 }
 
-update
+update -ChecksumFor 32
