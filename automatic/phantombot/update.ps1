@@ -1,6 +1,7 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/PhantomBot/PhantomBot/releases'
+$repository = 'PhantomBot/PhantomBot'
 
 function global:au_SearchReplace {
     @{
@@ -12,19 +13,17 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $releases_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
-    $release_tag_url = "https://github.com" + ($releases_page.Links.Href -match "/tag/" | Select-Object -First 1)
+    # Windows build: 'PhantomBot-<v>-win.zip' (the releases also ship Linux, macOS, ARM and
+    # 'bot_only' / 'full' zips), in releases tagged 'v3.24.6.0'
+    $release = Get-GitHubReleaseAsset -Repository $repository -AssetPattern '^PhantomBot-[\d.]+-win\.zip$'
+    if (!$release) { return 'ignore' }
 
-    $expanded_assets_url = $release_tag_url -replace "/tag/","/expanded_assets/"
-    $assets_page = Invoke-WebRequest -Uri $expanded_assets_url -UseBasicParsing
+    # Tags end with '.0' ('3.24.6.0'): Chocolatey 2.x normalizes the version to '3.24.6' when
+    # packing, so use that version in the nuspec too. ('3.24.5.1' is kept as is.)
+    $version = $release.Version -replace '^(\d+\.\d+\.\d+)\.0(?=$|-)', '$1'
 
-    $re  = "PhantomBot-.+-win\.zip$"
-    $url = $assets_page.Links.Href -match $re | Select-Object -First 1
-
-    $version = ($url -split '/' | Select-Object -Last 1 -Skip 1) -replace 'v',''
-    $url32 = 'https://github.com' + $url
-
-    $Latest = @{ URL32 = $url32; Version = $version }
+    $Latest = @{ URL32 = $release.Url; Version = $version }
+    Set-ReleaseChecksum -Latest $Latest -Release $release -Arch 32
     return $Latest
 }
 
