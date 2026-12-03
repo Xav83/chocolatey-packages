@@ -1,6 +1,7 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/DerKoun/bsnes-hd/releases'
+$repository = 'DerKoun/bsnes-hd'
 
 function global:au_SearchReplace {
     @{
@@ -12,20 +13,17 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $releases_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
-    $release_tag_url = "https://github.com" + ($releases_page.Links.Href -match "/tag/" | Select-Object -First 1)
+    # Tags are 'beta_10_6', or 'beta_10_4h2' for a hotfix (older ones, such as 'beta10', are skipped).
+    # Windows build: 'bsnes_hd_beta_10_6_windows.zip', not the '_windows_libretro.zip' core.
+    $release = Get-GitHubReleaseAsset -Repository $repository -TagPattern '^beta_\d+(_\d+)+(h\d+)?$' `
+        -AssetPattern '^bsnes_hd_beta_[\d_]+_windows\.zip$'
+    if (!$release) { return 'ignore' }
 
-    $expanded_assets_url = $release_tag_url -replace "/tag/","/expanded_assets/"
-    $assets_page = Invoke-WebRequest -Uri $expanded_assets_url -UseBasicParsing
+    # 'beta_10_6' -> '10.6', 'beta_10_4h2' -> '10.4.2' (a hotfix release must be newer than '10.4')
+    $version = $release.Version -replace '^beta_', '' -replace 'h(\d+)', '_$1' -replace '_', '.'
 
-    $re  = "bsnes_hd_beta_.+_.+_windows.zip$"
-
-    $url = $assets_page.Links.Href -match $re | Select-Object -First 1
-
-    $version = (($url -split '/' | Select-Object -Last 1 -Skip 1) -replace 'beta_','') -replace '_','.' -replace 'h.',''
-    $url64 = 'https://github.com' + $url
-
-    $Latest = @{ URL64 = $url64; Version = $version }
+    $Latest = @{ URL64 = $release.Url; Version = $version }
+    Set-ReleaseChecksum -Latest $Latest -Release $release -Arch 64
     return $Latest
 }
 
