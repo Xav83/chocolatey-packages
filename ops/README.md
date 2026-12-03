@@ -33,4 +33,6 @@ Releases flagged as **pre-releases** on GitHub are published as Chocolatey pre-r
 - When the tag already has a suffix (`v2.0.0-beta3`, accepted through `-TagPattern`), the version is kept as is.
 - The result's `Prerelease` field is `$true` in both cases. Pass `-SkipPrerelease` to ignore pre-releases and get the newest stable release instead.
 
+When every tag ends with text that isn't part of the version, such as `4.16.15-Installer`, pass it as `-TagSuffix '-Installer'` (along with a `-TagPattern` that accepts it): it's removed from the version, which is then `4.16.15` and not a pre-release.
+
 The helper only sees the first page of releases (the 10 newest), so `-MaxReleases` above 10 has no effect.

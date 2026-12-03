@@ -41,6 +41,11 @@ function global:Get-GitHubReleaseAsset {
         # Regex a tag must match to be considered a release. Default: plain versions such as 'v1.2.3' or '1.2'.
         [string] $TagPattern = '^v?\d+(\.\d+)+$',
 
+        # Text that ends every tag but isn't part of the version, removed from it: with tags such as
+        # '4.16.15-Installer', -TagSuffix '-Installer' gives the version '4.16.15' instead of the
+        # pre-release version '4.16.15-Installer'. TagPattern still applies to the whole tag.
+        [string] $TagSuffix = '',
+
         # Maximum number of releases to inspect, newest first.
         [int] $MaxReleases = 10,
 
@@ -66,6 +71,9 @@ function global:Get-GitHubReleaseAsset {
 
     foreach ($tag in ($tags | Select-Object -First $MaxReleases)) {
         $version = $tag -replace '^v', ''
+        if ($TagSuffix -and $version.EndsWith($TagSuffix, [StringComparison]::OrdinalIgnoreCase)) {
+            $version = $version.Substring(0, $version.Length - $TagSuffix.Length)
+        }
         $github_prerelease = Test-GitHubPrerelease -Html $releases_page.Content -Href $tag_hrefs[$tag]
         $prerelease = $github_prerelease -or ($version -match '-')
         if ($prerelease -and $SkipPrerelease) {
