@@ -53,6 +53,8 @@ jobs:
       # same file and fails (404) the same way when it's gone.
       # bugs.kde.org (crowtranslate's bug tracker) often doesn't answer GitHub's runners at all
       # (timeouts in about half of the failed runs, while it answers in < 1 s elsewhere): skipped.
+      # dosbox-x.com (dosbox-x's project page) often refuses GitHub's runners with 403 Forbidden,
+      # while it answers 200 elsewhere: skipped too.
       - name: Check URLs
         id: lychee
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
@@ -67,6 +69,7 @@ jobs:
             --accept '100..=103,200..=299,429'
             --exclude 'schemas\.microsoft\.com/packaging'
             --exclude '^https://bugs\.kde\.org/'
+            --exclude '^https://dosbox-x\.com/'
             '_linkcheck/*.nuspec.txt'
           fail: true
           format: markdown
