@@ -9,11 +9,13 @@ $packageArgs = @{
   url            = $url32
   checksum       = $checksum32
   checksumType   = 'sha256'
-  silentArgs     = '/SILENT'
+  silentArgs     = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'   # Inno Setup
   validExitCodes = @(0)
 }
 Install-ChocolateyPackage @packageArgs
 
-# no point in auto-updating if software is dead
-Disable-ScheduledTask "Achievement Watcher Upgrade Daily"
-Remove-Item -Path "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Startup\Achievement Watcher.lnk" -Force
+# The project is archived: disable the app's own daily updater (scheduled task running
+# 'nw.exe -config updater.json'). Updates come from Chocolatey. The Startup shortcut is kept: it
+# starts the watchdog ('nw.exe -config watchdog.json'), which shows the achievement notifications.
+Get-ScheduledTask -TaskName 'Achievement Watcher Upgrade Daily' -ErrorAction SilentlyContinue |
+  Disable-ScheduledTask | Out-Null
