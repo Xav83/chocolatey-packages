@@ -36,3 +36,27 @@ Releases flagged as **pre-releases** on GitHub are published as Chocolatey pre-r
 When every tag ends with text that isn't part of the version, such as `4.16.15-Installer`, pass it as `-TagSuffix '-Installer'` (along with a `-TagPattern` that accepts it): it's removed from the version, which is then `4.16.15` and not a pre-release.
 
 The helper only sees the first page of releases (the 10 newest), so `-MaxReleases` above 10 has no effect.
+
+### Native ARM64 builds
+
+Chocolatey's install helpers only take a 32-bit and a 64-bit URL: on Windows on ARM, they install the x64 build, which runs emulated. When upstream ships an ARM64 build, the package installs it instead (see `automatic/ccache`):
+
+- `update.ps1`:
+  - gets the ARM64 asset of the same release with a second `Get-GitHubReleaseAsset` call (as for a 32-bit asset), and fills `URLARM64`;
+  - fills `ChecksumARM64` with `Set-ReleaseChecksum -Arch ARM64`;
+  - adds `$urlArm64` / `$checksumArm64` to `au_SearchReplace`;
+  - defines `function global:au_BeforeUpdate { Add-MissingChecksum -Latest $Latest -Arch ARM64 }`. AU only computes the checksums of `URL32` and `URL64`, so this downloads the ARM64 file to compute its checksum when GitHub shows no digest, and only when the package is updated.
+- `tools/chocolateyInstall.ps1` carries `$urlArm64` and `$checksumArm64`, and uses them in place of `$url64` and `$checksum64` when Windows runs on ARM64:
+
+  ```powershell
+  $osArch = (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment').PROCESSOR_ARCHITECTURE
+  if ($osArch -eq 'ARM64') {
+    Write-Host 'Windows on ARM: installing the native ARM64 build.'
+    $url64      = $urlArm64
+    $checksum64 = $checksumArm64
+  }
+  ```
+
+  Windows' architecture is read from the registry: `$env:PROCESSOR_ARCHITECTURE` says `AMD64` when PowerShell itself runs emulated. The check is in the install script rather than in `ops/`, which isn't part of the packages.
+
+Chocolatey's package verifier only tests on x64: test the ARM64 path on a Windows on ARM machine, or at least with the check forced to `ARM64` in a test copy of the package.

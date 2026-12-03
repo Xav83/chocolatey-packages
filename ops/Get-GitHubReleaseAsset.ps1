@@ -171,15 +171,40 @@ function global:Set-ReleaseChecksum {
         checksum. When it is not, $Latest is left unchanged and AU computes the checksum itself.
     .EXAMPLE
         Set-ReleaseChecksum -Latest $Latest -Release $release64 -Arch 64
+    .EXAMPLE
+        Set-ReleaseChecksum -Latest $Latest -Release $releaseArm64 -Arch ARM64   # ChecksumARM64
     #>
     param(
         [Parameter(Mandatory = $true)] [hashtable] $Latest,
         $Release,
-        [ValidateSet('32', '64')] [string] $Arch = '64'
+        [ValidateSet('32', '64', 'ARM64')] [string] $Arch = '64'
     )
 
     if ($Release -and $Release.Checksum) {
         $Latest["Checksum$Arch"]     = $Release.Checksum
         $Latest["ChecksumType$Arch"] = $Release.ChecksumType
     }
+}
+
+function global:Add-MissingChecksum {
+    <#
+    .SYNOPSIS
+        Computes the checksum of a URL that AU doesn't handle, when GitHub showed no digest for it.
+    .DESCRIPTION
+        AU only computes the checksums of URL32 and URL64. For another URL, such as URLARM64, call
+        this from au_BeforeUpdate: it runs only when the package is updated, so the file is only
+        downloaded then. Does nothing when the URL is missing or its checksum already known.
+    .EXAMPLE
+        function global:au_BeforeUpdate { Add-MissingChecksum -Latest $Latest -Arch ARM64 }
+    #>
+    param(
+        [Parameter(Mandatory = $true)] [hashtable] $Latest,
+        [ValidateSet('ARM64')] [string] $Arch = 'ARM64'
+    )
+
+    $url = $Latest["URL$Arch"]
+    if (!$url -or $Latest["Checksum$Arch"]) { return }
+    Write-Host "Computing the checksum of $url (no GitHub digest)"
+    $Latest["Checksum$Arch"]     = Get-RemoteChecksum $url -Algorithm sha256
+    $Latest["ChecksumType$Arch"] = 'sha256'
 }
