@@ -1,6 +1,8 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/ViGEm/HidHide/releases'
+# The repository moved from ViGEm/HidHide: use the new name, the helper matches it in the links.
+$repository = 'nefarius/HidHide'
 
 function global:au_SearchReplace {
     @{
@@ -12,22 +14,17 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $releases_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
-    $release_tag_url = "https://github.com" + ($releases_page.Links.Href -match "/tag/" | Select-Object -First 1)
+    # 64-bit installer: 'HidHide_<v>_x64.exe', in releases tagged 'v1.5.230.0'
+    $release = Get-GitHubReleaseAsset -Repository $repository -AssetPattern '^HidHide_[\d.]+_x64\.exe$'
+    if (!$release) { return 'ignore' }
 
-    $expanded_assets_url = $release_tag_url -replace "/tag/","/expanded_assets/"
-    $assets_page = Invoke-WebRequest -Uri $expanded_assets_url -UseBasicParsing
+    # Tags end with '.0' ('1.5.230.0'): Chocolatey 2.x normalizes the version to '1.5.230' when
+    # packing, so use that version in the nuspec too.
+    $version = $release.Version -replace '^(\d+\.\d+\.\d+)\.0(?=$|-)', '$1'
 
-    $re  = "HidHide_.+_x64.exe"
-
-    $url = $assets_page.Links.Href -match $re | Select-Object -First 1
-
-    $version = ($url -split '/' | Select-Object -Last 1 -Skip 1) -replace 'v',''
-
-    $url64 = 'https://github.com' + $url
-
-    $Latest = @{ URL64 = $url64; Version = $version }
+    $Latest = @{ URL64 = $release.Url; Version = $version }
+    Set-ReleaseChecksum -Latest $Latest -Release $release -Arch 64
     return $Latest
 }
 
-update -ChecksumFor 64 -NoCheckUrl
+update -ChecksumFor 64
