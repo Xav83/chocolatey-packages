@@ -1,6 +1,7 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/emoacht/Monitorian/releases'
+$repository = 'emoacht/Monitorian'
 
 function global:au_SearchReplace {
     @{
@@ -12,20 +13,15 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $releases_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
-    $release_tag_url = "https://github.com" + ($releases_page.Links.Href -match "/tag/" | Select-Object -First 1)
+    # Installer: 'MonitorianInstaller<digits>.zip' (an MSI in a zip), in releases tagged
+    # '4.16.15-Installer'. '-Installer' isn't part of the version.
+    $release = Get-GitHubReleaseAsset -Repository $repository `
+        -TagPattern '^\d+(\.\d+)+-Installer$' -TagSuffix '-Installer' `
+        -AssetPattern '^MonitorianInstaller\d+\.zip$'
+    if (!$release) { return 'ignore' }
 
-    $expanded_assets_url = $release_tag_url -replace "/tag/","/expanded_assets/"
-    $assets_page = Invoke-WebRequest -Uri $expanded_assets_url -UseBasicParsing
-
-    $re  = "MonitorianInstaller.+.zip"
-
-    $url = $assets_page.Links.Href -match $re | Select-Object -First 1
-
-    $version = ($url -split '/' | Select-Object -Last 1 -Skip 1) -replace '-Installer',''
-    $url64 = 'https://github.com' + $url
-
-    $Latest = @{ URL64 = $url64; Version = $version }
+    $Latest = @{ URL64 = $release.Url; Version = $release.Version }
+    Set-ReleaseChecksum -Latest $Latest -Release $release -Arch 64
     return $Latest
 }
 
