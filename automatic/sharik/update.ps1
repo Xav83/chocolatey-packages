@@ -1,6 +1,7 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/marchellodev/sharik/releases'
+$repository = 'marchellodev/sharik'
 
 function global:au_SearchReplace {
     @{
@@ -12,20 +13,16 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $releases_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
-    $release_tag_url = "https://github.com" + ($releases_page.Links.Href -match "/tag/" | Select-Object -First 1)
+    # Windows installer: 'sharik_v<v>_windows.msi' (the releases also ship a portable zip, Android
+    # and Linux builds)
+    $release = Get-GitHubReleaseAsset -Repository $repository -AssetPattern '^sharik_v[\d.]+_windows\.msi$'
+    if (!$release) { return 'ignore' }
 
-    $expanded_assets_url = $release_tag_url -replace "/tag/","/expanded_assets/"
-    $assets_page = Invoke-WebRequest -Uri $expanded_assets_url -UseBasicParsing
+    # Tags have two parts ('v3.1'): Chocolatey publishes them with three ('3.1.0').
+    $version = $release.Version -replace '^(\d+\.\d+)(?=$|-)', '$1.0'
 
-    $re  = "sharik_v.+_windows.msi"
-
-    $url = $assets_page.Links.Href -match $re | Select-Object -First 1
-
-    $version = ($url -split '/' | Select-Object -Last 1 -Skip 1) -replace 'v',''
-    $url64 = 'https://github.com' + $url
-
-    $Latest = @{ URL64 = $url64; Version = $version }
+    $Latest = @{ URL64 = $release.Url; Version = $version }
+    Set-ReleaseChecksum -Latest $Latest -Release $release -Arch 64
     return $Latest
 }
 

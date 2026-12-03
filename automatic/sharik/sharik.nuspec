@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>sharik</id>
     <title>Sharik</title>
-    <version>3.1</version>
+    <version>3.1.0.20220808</version>
     <authors>marchellodev</authors>
     <owners>Xav83</owners>
     <summary>Sharik is an open-source, cross-platform solution for sharing files via Wi-Fi or Mobile Hotspot</summary>
