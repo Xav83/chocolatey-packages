@@ -1,6 +1,7 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/SteamGridDB/steam-rom-manager/releases'
+$repository = 'SteamGridDB/steam-rom-manager'
 
 function global:au_SearchReplace {
     @{
@@ -12,20 +13,14 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $releases_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
-    $release_tag_url = "https://github.com" + ($releases_page.Links.Href -match "/tag/" | Select-Object -First 1)
+    # NSIS installer: 'Steam-ROM-Manager-Setup-<v>.exe'. Not its '.exe.blockmap', nor the MSIs,
+    # the portable exe or the 'srm-cli' builds the releases also ship.
+    $release = Get-GitHubReleaseAsset -Repository $repository -AssetPattern '^Steam-ROM-Manager-Setup-[\d.]+\.exe$'
+    if (!$release) { return 'ignore' }
 
-    $expanded_assets_url = $release_tag_url -replace "/tag/","/expanded_assets/"
-    $assets_page = Invoke-WebRequest -Uri $expanded_assets_url -UseBasicParsing
-
-    $re  = "Steam-ROM-Manager-Setup-.+.exe"
-    $url = $assets_page.Links.Href -match $re | Select-Object -First 1
-
-    $version = ($url -split '-' | Select-Object -Last 1) -replace '.exe',''
-    $url32 = 'https://github.com' + $url
-
-    $Latest = @{ URL32 = $url32; Version = $version }
+    $Latest = @{ URL32 = $release.Url; Version = $release.Version }
+    Set-ReleaseChecksum -Latest $Latest -Release $release -Arch 32
     return $Latest
 }
 
-update
+update -ChecksumFor 32
