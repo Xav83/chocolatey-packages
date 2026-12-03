@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>superf4</id>
     <title>SuperF4</title>
-    <version>1.4</version>
+    <version>1.4.0</version>
     <authors>stefansundin</authors>
     <owners>Xav83</owners>
     <summary>Kill programs instantly with Ctrl+Alt+F4. (Windows)</summary>

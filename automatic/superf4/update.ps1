@@ -1,32 +1,29 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/stefansundin/superf4/releases'
+$repository = 'stefansundin/superf4'
 
 function global:au_SearchReplace {
     @{
         'tools\chocolateyInstall.ps1' = @{
-            "(^[$]url64\s*=\s*)('.*')"      = "`$1'$($Latest.URL64)'"
-            "(^[$]checksum64\s*=\s*)('.*')" = "`$1'$($Latest.Checksum64)'"
+            "(^[$]url\s*=\s*)('.*')"      = "`$1'$($Latest.URL32)'"
+            "(^[$]checksum\s*=\s*)('.*')" = "`$1'$($Latest.Checksum32)'"
         }
      }
 }
 
 function global:au_GetLatest {
-    $releases_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
-    $release_tag_url = "https://github.com" + ($releases_page.Links.Href -match "/tag/" | Select-Object -First 1)
+    # NSIS installer: 'SuperF4-<v>.exe'. A 32-bit program that installs the 32-bit or 64-bit SuperF4
+    # depending on Windows, so the package has a single URL. (The releases also ship portable zips.)
+    $release = Get-GitHubReleaseAsset -Repository $repository -AssetPattern '^SuperF4-[\d.]+\.exe$'
+    if (!$release) { return 'ignore' }
 
-    $expanded_assets_url = $release_tag_url -replace "/tag/","/expanded_assets/"
-    $assets_page = Invoke-WebRequest -Uri $expanded_assets_url -UseBasicParsing
+    # Tags have two parts ('v1.4'): Chocolatey publishes them with three ('1.4.0').
+    $version = $release.Version -replace '^(\d+\.\d+)(?=$|-)', '$1.0'
 
-    $re  = "SuperF4-.*.exe"
-
-    $url = $assets_page.Links.Href -match $re | Select-Object -First 1
-
-    $version = ($url -split '/' | Select-Object -Last 1 -Skip 1) -replace 'v',''
-    $url64 = 'https://github.com' + $url
-
-    $Latest = @{ URL64 = $url64; Version = $version }
+    $Latest = @{ URL32 = $release.Url; Version = $version }
+    Set-ReleaseChecksum -Latest $Latest -Release $release -Arch 32
     return $Latest
 }
 
-update -ChecksumFor 64
+update -ChecksumFor 32
