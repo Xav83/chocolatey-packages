@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$url64       = 'https://github.com/setvisible/ArrowDL/releases/download/v4.2.1/ArrowDL_x64_Setup.exe'
-$checksum64  = '4e0dfbff7aef871e550ecd98e2c0b4124350ca963888735e82127e3cfe0ffa38'
+$url64       = 'https://github.com/setvisible/ArrowDL/releases/download/v4.2.3/ArrowDL_x64_Setup.exe'
+$checksum64  = '17a64340635605493b3876daf370b93bf551b8d02f1b5afd5d4583a70844c6a1'
 
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
