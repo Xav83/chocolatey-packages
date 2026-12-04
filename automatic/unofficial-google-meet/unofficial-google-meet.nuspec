@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>unofficial-google-meet</id>
     <title>Google Meet Desktop (Unofficial)</title>
-    <version>1.2.0.20220726</version>
+    <version>1.2.0.20261204</version>
     <authors>arjun-g</authors>
     <owners>Xav83</owners>
     <summary>An unofficial desktop app for Google Meet</summary>
