@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
+    <id>google-chat-tauri</id>
+    <title>Google Chat (unofficial desktop app, Tauri)</title>
+    <version>0.0.0</version>
+    <authors>ankurk91</authors>
+    <owners>Xav83</owners>
+    <summary>An unofficial desktop app for Google Chat, built with Tauri</summary>
+    <description>
+An unofficial desktop wrapper for [Google Chat](https://chat.google.com), with a tray icon, an unread message counter and desktop notifications.
+
+It's the successor of the Electron app (package `unofficial-Google-Chat-Electron`, no longer maintained): the same app, rebuilt with Tauri.
+
+## Package notes
+
+- The app is installed for all users.
+- It needs the Microsoft Edge WebView2 runtime, which is part of Windows 11. On older systems, the installer downloads and installs it.
+- The app can tell you when a new release is out: update it with `choco upgrade google-chat-tauri`.
+    </description>
+    <projectUrl>https://github.com/ankurk91/google-chat-tauri</projectUrl>
+    <tags>google-chat chat tauri desktop unofficial</tags>
+    <iconUrl>https://cdn.jsdelivr.net/gh/ankurk91/google-chat-tauri@18afe83d8cb27921488dac88473748ef7ff63fd0/src-tauri/icons/128x128.png</iconUrl>
+    <copyright>Copyright (c) ankurk91</copyright>
+    <licenseUrl>https://github.com/ankurk91/google-chat-tauri/blob/main/LICENSE.txt</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <releaseNotes>[Release Notes](https://github.com/ankurk91/google-chat-tauri/releases)</releaseNotes>
+    <docsUrl>https://github.com/ankurk91/google-chat-tauri#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/ankurk91/google-chat-tauri/issues</bugTrackerUrl>
+    <projectSourceUrl>https://github.com/ankurk91/google-chat-tauri</projectSourceUrl>
+    <packageSourceUrl>https://github.com/Xav83/chocolatey-packages/tree/develop/automatic/google-chat-tauri</packageSourceUrl>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

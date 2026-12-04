@@ -37,6 +37,7 @@ The sources of the [Chocolatey](https://chocolatey.org) community packages maint
 | [flipflip](https://community.chocolatey.org/packages/flipflip) | FlipFlip | |
 | [glossi](https://community.chocolatey.org/packages/glossi) | GlosSI | Frozen: no longer maintained upstream (repository archived). |
 | [gmail-desktop](https://community.chocolatey.org/packages/gmail-desktop) | Gmail Desktop | Frozen: deprecated upstream, replaced by Meru. |
+| [google-chat-tauri](https://community.chocolatey.org/packages/google-chat-tauri) | Google Chat (unofficial desktop app, Tauri) | Successor of unofficial-Google-Chat-Electron. |
 | [hakunekonightly](https://community.chocolatey.org/packages/hakunekonightly) | HakuNeko | |
 | [hidhide](https://community.chocolatey.org/packages/hidhide) | HidHide | |
 | [hopsan](https://community.chocolatey.org/packages/hopsan) | hopsan | |
@@ -60,7 +61,7 @@ The sources of the [Chocolatey](https://chocolatey.org) community packages maint
 | [taskboard](https://community.chocolatey.org/packages/taskboard) | TaskBoard | |
 | [tvrename](https://community.chocolatey.org/packages/tvrename) | TV Rename | |
 | [twemoji](https://community.chocolatey.org/packages/twemoji) | Twitter Color Emoji SVGinOT Font | |
-| [unofficial-Google-Chat-Electron](https://community.chocolatey.org/packages/unofficial-Google-Chat-Electron) | Unofficial Desktop app for Google Chat | |
+| [unofficial-Google-Chat-Electron](https://community.chocolatey.org/packages/unofficial-Google-Chat-Electron) | Unofficial Desktop app for Google Chat | Deprecated: no longer maintained upstream, replaced by google-chat-tauri. |
 | [unofficial-google-docs-client](https://community.chocolatey.org/packages/unofficial-google-docs-client) | Google Docs (Unofficial) | |
 | [unofficial-google-meet](https://community.chocolatey.org/packages/unofficial-google-meet) | Google Meet Desktop (Unofficial) | |
 | [vysor](https://community.chocolatey.org/packages/vysor) | Vysor | |
