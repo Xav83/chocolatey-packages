@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>cider</id>
     <title>Cider</title>
-    <version>1.5.1</version>
+    <version>1.6.3</version>
     <authors>ciderapp</authors>
     <owners>Xav83</owners>
     <summary>A new cross-platform Apple Music experience</summary>

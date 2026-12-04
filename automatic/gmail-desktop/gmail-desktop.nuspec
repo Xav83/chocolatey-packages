@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>gmail-desktop</id>
     <title>Gmail Desktop</title>
-    <version>3.0.0</version>
+    <version>3.0.0-alpha35</version>
     <authors>ankurk91</authors>
     <owners>Xav83</owners>
     <summary>Nifty Gmail desktop app for macOS, Linux and Windows</summary>
