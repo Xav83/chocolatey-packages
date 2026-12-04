@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>hakunekonightly</id>
     <title>HakuNeko</title>
-    <version>6.1.7</version>
+    <version>8.3.4</version>
     <authors>Manga-Download</authors>
     <owners>Xav83</owners>
     <summary>Manga and Anime Downloader for Linux, Windows and MacOS</summary>
