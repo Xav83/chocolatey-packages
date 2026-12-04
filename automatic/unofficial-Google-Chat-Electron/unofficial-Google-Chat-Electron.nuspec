@@ -4,14 +4,22 @@
   <metadata>
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>unofficial-Google-Chat-Electron</id>
-    <title>Unofficial Desktop app for Google Chat</title>
+    <title>[Deprecated] Unofficial Desktop app for Google Chat</title>
     <version>2.20.0</version>
     <authors>ankurk91</authors>
     <owners>Xav83</owners>
-    <summary>An unofficial desktop app for Google Chat :electron:</summary>
-    <description>An unofficial desktop app for Google Chat built with Electron</description>
+    <summary>Deprecated: replaced by google-chat-tauri</summary>
+    <description>
+## Deprecated
+
+This package is deprecated: Google Chat Electron is no longer maintained upstream (its repository is archived, last release 2.20.0). Its author replaced it with the same app rebuilt with Tauri, packaged as [google-chat-tauri](https://community.chocolatey.org/packages/google-chat-tauri).
+
+This version installs nothing itself: it depends on `google-chat-tauri`, so `choco upgrade` installs the new app.
+
+The Electron app is **not** uninstalled: remove "Google Chat Electron" from *Apps > Installed apps* once the new app works for you. Then you can uninstall this package and keep only `google-chat-tauri`.
+    </description>
     <projectUrl>https://github.com/ankurk91/google-chat-electron</projectUrl>
-    <tags>electron windows macos linux ubuntu hangouts desktop google-chat</tags>
+    <tags>deprecated google-chat electron desktop</tags>
     <iconUrl>https://cdn.jsdelivr.net/gh/ankurk91/google-chat-electron@9a7f138f0994987775dd881ac33a5f35a72eeb93/resources/icons/normal/64.png</iconUrl>
     <copyright>Copyright (c) ankurk91 and contributors</copyright>
     <licenseUrl>https://github.com/ankurk91/google-chat-electron/blob/main/LICENSE.txt</licenseUrl>
@@ -21,8 +29,9 @@
     <bugTrackerUrl>https://github.com/ankurk91/google-chat-electron/issues</bugTrackerUrl>
     <projectSourceUrl>https://github.com/ankurk91/google-chat-electron</projectSourceUrl>
     <packageSourceUrl>https://github.com/Xav83/chocolatey-packages/tree/develop/automatic/unofficial-Google-Chat-Electron</packageSourceUrl>
+    <dependencies>
+      <dependency id="google-chat-tauri" version="1.7.0" />
+    </dependencies>
   </metadata>
-  <files>
-    <file src="tools\**" target="tools" />
-  </files>
+  <files />
 </package>
