@@ -1,4 +1,5 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
 # OpenProject publishes no Windows build: this package ships the source archive of each release
 # (as requested in https://github.com/chocolatey-community/chocolatey-package-requests/issues/1015).
@@ -14,25 +15,13 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $releases_page = Invoke-WebRequest -Uri "https://github.com/$repository/releases" -UseBasicParsing
+    # Source code zip GitHub generates for the tag: 'v18.0.1.zip' (the releases have no files).
+    # Releases are listed by date, and patches of the previous branch (17.9.x) are often released
+    # after the current one (18.0.x): AU then sees an older version and does nothing.
+    $release = Get-GitHubReleaseAsset -Repository $repository -SourceArchive -AssetPattern '^v[\d.]+\.zip$'
+    if (!$release) { return 'ignore' }
 
-    $tag_prefix = "/$repository/releases/tag/"
-    $tag = $releases_page.Links.Href |
-        Where-Object { $_ -and $_.StartsWith($tag_prefix) } |
-        ForEach-Object { $_.Substring($tag_prefix.Length) } |
-        Where-Object { $_ -match '^v\d+(\.\d+)+$' } |
-        Select-Object -First 1
-
-    if (!$tag) {
-        Write-Host "WARNING: No release of $repository with a plain version tag found."
-        return 'ignore'
-    }
-
-    $Latest = @{
-        URL64   = "https://github.com/$repository/archive/refs/tags/$tag.zip"
-        Version = $tag -replace '^v', ''
-    }
-    return $Latest
+    return @{ URL64 = $release.Url; Version = $release.Version }
 }
 
 update -ChecksumFor 64
