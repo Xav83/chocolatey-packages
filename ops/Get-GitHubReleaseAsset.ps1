@@ -52,6 +52,11 @@ function global:Get-GitHubReleaseAsset {
         # Ignore the releases flagged as pre-releases on GitHub, and those whose version has a suffix.
         [switch] $SkipPrerelease,
 
+        # Match AssetPattern against the source code archives GitHub generates for the tag
+        # ('v18.0.1.zip', 'v18.0.1.tar.gz') instead of the files uploaded to the release. They have
+        # no GitHub digest: AU computes their checksum.
+        [switch] $SourceArchive,
+
         # Suffix added to the version of a GitHub pre-release whose tag has none ('0.4.198' -> '0.4.198-pre').
         # Must be alphanumeric (SemVer 1, as Chocolatey expects).
         [ValidatePattern('^[A-Za-z][A-Za-z0-9]*$')] [string] $PrereleaseLabel = 'pre'
@@ -85,8 +90,9 @@ function global:Get-GitHubReleaseAsset {
         $assets_url = "https://github.com/$Repository/releases/expanded_assets/$([Uri]::EscapeDataString($tag))"
         $assets_page = Invoke-WebRequest -Uri $assets_url -UseBasicParsing
 
+        $link_pattern = if ($SourceArchive) { '/archive/refs/tags/' } else { '/releases/download/' }
         foreach ($href in $assets_page.Links.Href) {
-            if (!$href -or ($href -notmatch '/releases/download/')) { continue }
+            if (!$href -or ($href -notmatch $link_pattern)) { continue }
             $file_name = $href -split '/' | Select-Object -Last 1
             if ($file_name -match $AssetPattern) {
                 $url = if ($href.StartsWith('http')) { $href } else { 'https://github.com' + $href }

@@ -35,6 +35,8 @@ Releases flagged as **pre-releases** on GitHub are published as Chocolatey pre-r
 
 When every tag ends with text that isn't part of the version, such as `4.16.15-Installer`, pass it as `-TagSuffix '-Installer'` (along with a `-TagPattern` that accepts it): it's removed from the version, which is then `4.16.15` and not a pre-release.
 
+For a project whose releases ship no files, `-SourceArchive` matches `-AssetPattern` against the source code archives GitHub generates for the tag (`v18.0.1.zip`, `v18.0.1.tar.gz`) instead (see `automatic/openproject`).
+
 The helper only sees the first page of releases (the 10 newest), so `-MaxReleases` above 10 has no effect.
 
 ### Native ARM64 builds
