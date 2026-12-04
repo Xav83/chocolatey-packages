@@ -1,6 +1,11 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/ciderapp/Cider/releases'
+# Package frozen: Cider 1 is archived (final release v1.6.3) and its releases have been removed
+# from GitHub (the installer download returns 404). Cider 2 is closed-source and sold on itch.io /
+# Microsoft Store, so it cannot be packaged automatically. The update below is kept for reference
+# only and is never run.
+$repository = 'ciderapp/Cider'
 
 function global:au_SearchReplace {
     @{
@@ -12,24 +17,12 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    # Package frozen: Cider 1 is archived (final release v1.6.3) and its installer has been removed
-    # from the GitHub release (download returns 404). Cider 2 is closed-source and sold on
-    # itch.io / Microsoft Store, so it cannot be packaged automatically.
-    return 'ignore'
+    # NSIS installer (electron-builder): 'Cider-Setup-<v>.exe'
+    $release = Get-GitHubReleaseAsset -Repository $repository -AssetPattern '^Cider-Setup-[\d.]+\.exe$'
+    if (!$release) { return 'ignore' }
 
-    $releases_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
-    $release_tag_url = "https://github.com" + ($releases_page.Links.Href -match "/tag/" | Select-Object -First 1)
-
-    $expanded_assets_url = $release_tag_url -replace "/tag/","/expanded_assets/"
-    $assets_page = Invoke-WebRequest -Uri $expanded_assets_url -UseBasicParsing
-
-    $re = "Cider-Setup-.+"
-    $url = $assets_page.Links.Href -match $re | Select-Object -First 1
-
-    $version = ($url -split '/' | Select-Object -Last 1 -Skip 1) -replace 'v',''
-    $url32 = 'https://github.com' + $url
-
-    $Latest = @{ URL32 = $url32; Version = $version }
+    $Latest = @{ URL32 = $release.Url; Version = $release.Version }
+    Set-ReleaseChecksum -Latest $Latest -Release $release -Arch 32
     return $Latest
 }
 

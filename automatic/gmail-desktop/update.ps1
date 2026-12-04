@@ -1,6 +1,10 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/timche/gmail-desktop/releases'
+# Package frozen: Gmail Desktop is deprecated upstream. It became Meru (same repository, renamed
+# zoidsh/meru), which is not compatible with Gmail Desktop and needs a fresh manual install. The
+# update below is kept for reference only and is never run.
+$repository = 'zoidsh/meru'   # renamed from 'timche/gmail-desktop'
 
 function global:au_SearchReplace {
     @{
@@ -12,28 +16,15 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    # Package frozen: Gmail Desktop is deprecated upstream. It became Meru (github.com/zoidsh/meru),
-    # which is not compatible with Gmail Desktop and needs a fresh manual install.
-    return 'ignore'
+    # NSIS installer (electron-builder): 'gmail-desktop-<v>-win.exe', alpha tags included
+    # ('v3.0.0-alpha.35', published as '3.0.0-alpha35'). These releases are now far behind Meru's on the
+    # releases page, beyond what the helper reads: this lookup returns 'ignore'.
+    $release = Get-GitHubReleaseAsset -Repository $repository -TagPattern '^v\d+(\.\d+)+(-alpha\.\d+)?$' `
+        -AssetPattern '^gmail-desktop-[\d.]+(-alpha\.\d+)?-win\.exe$'
+    if (!$release) { return 'ignore' }
 
-    $releases_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
-    $release_tag_url = "https://github.com" + ($releases_page.Links.Href -match "/tag/" | Select-Object -First 1)
-
-    $expanded_assets_url = $release_tag_url -replace "/tag/","/expanded_assets/"
-    $assets_page = Invoke-WebRequest -Uri $expanded_assets_url -UseBasicParsing
-
-    $re  = "gmail-desktop-.+-win.exe"
-
-    $url = $assets_page.Links.Href -match $re | Select-Object -First 1
-
-    $version = ($url -split '/' | Select-Object -Last 1 -Skip 1) -replace 'v',''
-    if ($version.Contains("alpha")) {
-        $version = $version -replace 'alpha.','alpha'
-    }
-
-    $url64 = 'https://github.com' + $url
-
-    $Latest = @{ URL64 = $url64; Version = $version }
+    $Latest = @{ URL64 = $release.Url; Version = $release.Version -replace '-alpha\.', '-alpha' }
+    Set-ReleaseChecksum -Latest $Latest -Release $release -Arch 64
     return $Latest
 }
 

@@ -1,6 +1,9 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/Suwayomi/Tachidesk-JUI/releases'
+# Package frozen: replaced by the 'tachidesk-jui' package (same app) since October 2022. The update
+# below is kept for reference only and is never run.
+$repository = 'Suwayomi/Suwayomi-JUI'   # renamed from 'Suwayomi/Tachidesk-JUI'
 
 function global:au_SearchReplace {
     @{
@@ -12,23 +15,12 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    # Package frozen: replaced by the 'tachidesk-jui' package (same app) since October 2022.
-    return 'ignore'
+    # MSI: 'Tachidesk-JUI-windows-x64-<v>.msi' (renamed 'Suwayomi-JUI-...' from v1.3.3)
+    $release = Get-GitHubReleaseAsset -Repository $repository -AssetPattern '^Tachidesk-JUI-windows-x64-[\d.]+\.msi$'
+    if (!$release) { return 'ignore' }
 
-    $releases_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
-    $release_tag_url = "https://github.com" + ($releases_page.Links.Href -match "/tag/" | Select-Object -First 1)
-
-    $expanded_assets_url = $release_tag_url -replace "/tag/","/expanded_assets/"
-    $assets_page = Invoke-WebRequest -Uri $expanded_assets_url -UseBasicParsing
-
-    $re  = "Tachidesk-JUI-windows-x64-.+.msi"
-
-    $url = $assets_page.Links.Href -match $re | Select-Object -First 1
-
-    $version = ($url -split '/' | Select-Object -Last 1 -Skip 1) -replace 'v',''
-    $url64 = 'https://github.com' + $url
-
-    $Latest = @{ URL64 = $url64; Version = $version }
+    $Latest = @{ URL64 = $release.Url; Version = $release.Version }
+    Set-ReleaseChecksum -Latest $Latest -Release $release -Arch 64
     return $Latest
 }
 
