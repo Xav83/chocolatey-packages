@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 $url64       = 'https://github.com/ankurk91/google-chat-tauri/releases/download/v1.7.0/google-chat-tauri_1.7.0_windows-x64_setup.exe'
 $checksum64  = '71892f5fbf574f66914fa44ec15759f60ade77e5edaaae9b57c5b7948072ddb6'
