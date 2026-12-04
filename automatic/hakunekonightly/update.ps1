@@ -1,12 +1,16 @@
 ﻿import-module chocolatey-au
+. "$PSScriptRoot\..\..\ops\Get-GitHubReleaseAsset.ps1"
 
-$releases = 'https://github.com/manga-download/hakuneko/releases'
+# This package follows HakuNeko's nightly builds, released on GitHub as pre-releases tagged
+# 'nightly-<date>' (the last one: 'nightly-20200705.1', HakuNeko 8.3.4). They are published as
+# regular Chocolatey versions, as before: the package itself is the 'nightly' one.
+$repository = 'manga-download/hakuneko'
 
 function global:au_SearchReplace {
     @{
         'tools\chocolateyInstall.ps1' = @{
-            "(^[$]url64\s*=\s*)('.*')"      = "`$1'$($Latest.URL64)'"
             "(^[$]url32\s*=\s*)('.*')"      = "`$1'$($Latest.URL32)'"
+            "(^[$]url64\s*=\s*)('.*')"      = "`$1'$($Latest.URL64)'"
             "(^[$]checksum32\s*=\s*)('.*')" = "`$1'$($Latest.Checksum32)'"
             "(^[$]checksum64\s*=\s*)('.*')" = "`$1'$($Latest.Checksum64)'"
         }
@@ -14,16 +18,22 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $download_page = Invoke-WebRequest -Uri $releases -UseBasicParsing
+    # Installers: 'hakuneko-desktop_<v>_windows-setup_amd64.exe' and '..._i386.exe'
+    $release64 = Get-GitHubReleaseAsset -Repository $repository -TagPattern '^nightly-\d+(\.\d+)?$' `
+        -AssetPattern '^hakuneko-desktop_[\d.]+_windows-setup_amd64\.exe$'
+    if (!$release64) { return 'ignore' }
 
-    $re  = "hakuneko-desktop_.+_windows-setup_(i386|amd64).exe"
-    $url = $download_page.links | Where-Object href -match $re | Select-Object -First 2 -expand href
+    $release32 = Get-GitHubReleaseAsset -Repository $repository -MaxReleases 1 `
+        -TagPattern ('^' + [regex]::Escape($release64.Tag) + '$') `
+        -AssetPattern '^hakuneko-desktop_[\d.]+_windows-setup_i386\.exe$'
+    if (!$release32) { return 'ignore' }
 
-    $version = $url[0] -split '_' | Select-Object -First 1 -Skip 1
-    $url64 = $url[0]
-    $url32 = $url[1]
+    # The tag has no version: it comes from the installer's name ('hakuneko-desktop_8.3.4_...' -> '8.3.4').
+    $version = ($release64.Url -split '/')[-1] -replace '^hakuneko-desktop_([\d.]+)_.*$', '$1'
 
-    $Latest = @{ URL32 = $url32; URL64 = $url64; Version = $version }
+    $Latest = @{ URL32 = $release32.Url; URL64 = $release64.Url; Version = $version }
+    Set-ReleaseChecksum -Latest $Latest -Release $release32 -Arch 32
+    Set-ReleaseChecksum -Latest $Latest -Release $release64 -Arch 64
     return $Latest
 }
 
