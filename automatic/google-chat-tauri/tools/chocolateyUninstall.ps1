@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 # The app is registered as 'Google Chat' (the Electron app it replaces is 'Google Chat Electron':
 # the exact name doesn't match it).

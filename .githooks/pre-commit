@@ -21,13 +21,19 @@ if command -v pwsh >/dev/null 2>&1; then ps=pwsh; else ps=powershell.exe; fi
 
 list="$(git rev-parse --git-dir)/format-files.txt"
 printf '%s\n' "$files" > "$list"
+# Windows PowerShell ends its output lines with CRLF: the CR is removed, or it would end up in the paths.
 fixed=$("$ps" -NoProfile -ExecutionPolicy Bypass -File ops/Format-Files.ps1 -Fix -ListFile "$list") || exit 1
+fixed=$(printf '%s' "$fixed" | tr -d '\r')
 rm -f "$list"
 
+# The fixed files are staged again. If that fails, the commit stops: it would otherwise contain the
+# unfixed versions while the fixed ones stay on disk.
 if [ -n "$fixed" ]; then
     printf '%s\n' "$fixed" | while IFS= read -r f; do
-        [ -n "$f" ] && git add -- "$f" && echo "Formatted: $f"
-    done
+        [ -z "$f" ] && continue
+        git add -- "$f" || exit 1
+        echo "Formatted: $f"
+    done || { echo 'Commit stopped: the formatted files could not be staged again.' >&2; exit 1; }
 fi
 
 # --- 2. Package checks ----------------------------------------------------------------------
