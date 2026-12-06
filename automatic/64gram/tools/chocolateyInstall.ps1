@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$url64       = 'https://github.com/TDesktop-x64/tdesktop/releases/download/v1.2.14/64Gram-x64.1.2.14.exe'
-$checksum64  = 'a08a8de49e23af80c4f1cfda9027af5fe5658cb03c457fd2b512386f1c1a5173'
+$url64       = 'https://github.com/TDesktop-x64/tdesktop/releases/download/v1.2.15/64Gram-x64.1.2.15.exe'
+$checksum64  = '07a807908a7554dd91e4fe5db3f5d8f84a22634a07d331f7535dc667f6833d6c'
 
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
