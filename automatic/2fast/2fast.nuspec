@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>2fast</id>
     <title>2fast</title>
-    <version>1.5.2</version>
+    <version>1.5.2.20261207</version>
     <authors>2fast-team</authors>
     <owners>Xav83</owners>
     <summary> Two-Factor Authenticator Supporting TOTP (Windows 10 and Android, iOS, Linux and macOS App)</summary>
