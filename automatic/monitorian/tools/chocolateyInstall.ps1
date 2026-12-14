@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$url64       = 'https://github.com/emoacht/Monitorian/releases/download/4.16.16-Installer/MonitorianInstaller41616.zip'
-$checksum64  = 'c1194891e9e722a29215b4459f6aa67a236b7c864ac8b8777009a2486423bd87'
+$url64       = 'https://github.com/emoacht/Monitorian/releases/download/4.16.17-Installer/MonitorianInstaller41617.zip'
+$checksum64  = '656583171c6dac0370f224a2c09e7aa8f1d8776ca7213ccf47c045c377d85dd4'
 
 # The release asset is a ZIP that contains the MSI installer:
 # extract it to a temporary folder, then run the MSI silently.
