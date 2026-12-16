@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$url64       = 'https://github.com/chylex/Discord-History-Tracker/releases/download/v47.4/win-x64.zip'
-$checksum64  = '26538e0453054f9919893f03b6c07197662f5d0b0d0e48a8eb078e77f3964bc0'
+$url64       = 'https://github.com/chylex/Discord-History-Tracker/releases/download/v47.5/win-x64.zip'
+$checksum64  = '3a45afb011cfecccca929c2e16cc8cf614d11b99d73bfedb28daac2dd9ce16d6'
 
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
