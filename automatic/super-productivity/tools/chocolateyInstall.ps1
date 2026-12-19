@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$url64       = 'https://github.com/super-productivity/super-productivity/releases/download/v20.3.2/Super-Productivity-Setup-x64.exe'
-$checksum64  = 'e79cef55e563a16479b5c38b92e5e61d1a354b083ef5d4d8407567cdb63d0fc9'
+$url64       = 'https://github.com/super-productivity/super-productivity/releases/download/v20.4.0/Super-Productivity-Setup-x64.exe'
+$checksum64  = '4529ebca3da3c184c0ac2d5154a10c0bf81dee017b75ccb53817694c5712ba9e'
 
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
