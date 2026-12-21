@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$url64       = 'https://github.com/opf/openproject/archive/refs/tags/v18.0.2.zip'
-$checksum64  = '8007820e98a94d8fbf549a2571e2bb165011ccac6a381411b74282be5929ddc5'
+$url64       = 'https://github.com/opf/openproject/archive/refs/tags/v18.0.3.zip'
+$checksum64  = 'c49f5df3911b1491bb0259ef12f38515070b0a849ddbd683ab8581d4939bc8a4'
 
 $toolsDir = Split-Path $MyInvocation.MyCommand.Definition
 
