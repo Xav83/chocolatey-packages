@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop'
 
 $packageName = 'tvrename'
-$url32       = 'https://github.com/TV-Rename/tvrename/releases/download/v5.3.3/TVRename-v5.3.3-Installer.exe'
-$checksum32  = 'f36f1c9236f0205fc205b1f13b6879d1af7fc6fc7488b7a7ba5fd725a24be624'
+$url32       = 'https://github.com/TV-Rename/tvrename/releases/download/v5.3.4/TVRename-v5.3.4-Installer.exe'
+$checksum32  = 'f0fc1077633821fbfa48de982b6be91e729161ffa0a28c47f976c264e7c55e53'
 
 $packageArgs = @{
   packageName    = $packageName
