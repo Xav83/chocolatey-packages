@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$url64       = 'https://github.com/Blinue/Magpie/releases/download/v0.13.0/Magpie-v0.13.0-x64.zip'
-$checksum64  = 'a3f774dce9d2e050fb0934c362d51d8db459a2e79e6f937bdb86852312899a9e'
+$url64       = 'https://github.com/Blinue/Magpie/releases/download/v0.13.1/Magpie-v0.13.1-x64.zip'
+$checksum64  = '8a23bbaff3283e18624f946dd1c6b408cef69f0ab4a42efaf215d816eb89f838'
 
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
