@@ -17,5 +17,7 @@ if (Get-Command "calibre-customize.exe" -ErrorAction SilentlyContinue) {
   $null = $process.Start()
   Write-Verbose($process.StandardOutput.ReadToEnd())
 } else {
-  Write-Error -Message 'calibre-customize.exe not found on path' -Category ResourceUnavailable
+  # Not an error: calibre may have been uninstalled first, and this script also runs before an
+  # upgrade or uninstall of this package, which must not be blocked by it.
+  Write-Warning 'calibre-customize.exe not found on PATH: the FanFicFare plugin was not removed from calibre. If calibre is still installed, remove the plugin from its Preferences > Plugins.'
 }
