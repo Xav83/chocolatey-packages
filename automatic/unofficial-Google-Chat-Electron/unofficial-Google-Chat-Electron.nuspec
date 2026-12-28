@@ -5,7 +5,7 @@
     <!-- Read this before publishing packages to chocolatey.org: https://github.com/chocolatey/chocolatey/wiki/CreatePackages -->
     <id>unofficial-Google-Chat-Electron</id>
     <title>[Deprecated] Unofficial Desktop app for Google Chat</title>
-    <version>2.20.0</version>
+    <version>2.20.0.20261228</version>
     <authors>ankurk91</authors>
     <owners>Xav83</owners>
     <summary>Deprecated: replaced by google-chat-tauri</summary>
@@ -16,7 +16,7 @@ This package is deprecated: Google Chat Electron is no longer maintained upstrea
 
 This version installs nothing itself: it depends on `google-chat-tauri`, so `choco upgrade` installs the new app.
 
-The Electron app is **not** uninstalled: remove "Google Chat Electron" from *Apps > Installed apps* once the new app works for you. Then you can uninstall this package and keep only `google-chat-tauri`.
+The Electron app is **not** uninstalled: remove "Google Chat Electron" from *Apps &gt; Installed apps* once the new app works for you. Then you can uninstall this package and keep only `google-chat-tauri`.
     </description>
     <projectUrl>https://github.com/ankurk91/google-chat-electron</projectUrl>
     <tags>deprecated google-chat electron desktop</tags>
