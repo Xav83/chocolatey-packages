@@ -11,6 +11,14 @@
     <summary> Two-Factor Authenticator Supporting TOTP (Windows 10 and Android, iOS, Linux and macOS App)</summary>
     <description>
 2fast (acronym for two factor authenticator supporting TOTP) is the first free, open source, two factor authenticator for Windows and Android with the ability to store the sensitive data encrypted at a place of your choice instead of a 3rd party cloud location.
+
+#### Notes
+
+The app is installed for the current user by sideloading its MSIX bundle, and its signing certificate is added to the machine's Trusted People store. Sideloading is enabled by default since Windows 10 2004; on older versions, on Windows Server, or when a policy disables it, the install fails unless sideloading is enabled.
+
+#### Package Parameters
+
+ * `/EnableSideloading`: when sideloading is disabled, enable it (it stays enabled after an uninstall). Example: `choco install 2fast --params "'/EnableSideloading'"`
     </description>
     <projectUrl>https://2fast-app.de</projectUrl>
     <tags>android c-sharp authentication password windows-10 uwp-apps totp authenticator</tags>

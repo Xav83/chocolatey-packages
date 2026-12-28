@@ -31,9 +31,30 @@ Import-Certificate -FilePath $certificate.FullName -CertStoreLocation 'Cert:\Loc
 $arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'arm64' } else { 'x64' }
 $dependencies = @(Get-ChildItem "$toolsPath\Dependencies\$arch" -Filter '*.appx' -ErrorAction SilentlyContinue |
   Select-Object -ExpandProperty FullName)
+$appxArgs = @{ Path = $bundle.FullName; ForceApplicationShutdown = $true }
+if ($dependencies.Count -gt 0) { $appxArgs.DependencyPath = $dependencies }
+
+# Sideloading is on by default since Windows 10 2004, but off on older versions and on Windows Server,
+# and can be turned off by a policy. Then the install fails with 0x80073CFF: with the
+# '/EnableSideloading' package parameter, turn it on (as the 'Sideload apps' setting does) and retry.
+$pp = Get-PackageParameters
 Write-Host "Installing $($bundle.Name)"
-if ($dependencies.Count -gt 0) {
-  Add-AppxPackage -Path $bundle.FullName -DependencyPath $dependencies -ForceApplicationShutdown
-} else {
-  Add-AppxPackage -Path $bundle.FullName -ForceApplicationShutdown
+try {
+  Add-AppxPackage @appxArgs
+} catch {
+  if ($_.Exception.HResult -ne -2147009281 -and $_.Exception.Message -notmatch '0x80073CFF') { throw }
+
+  if (!$pp['EnableSideloading']) {
+    throw ("Sideloading is disabled on this machine, and 2fast is installed by sideloading. Enable it " +
+      "(Settings > Privacy & security > For developers, or 'Sideload apps' on older Windows versions), " +
+      "or install the package with --params '/EnableSideloading' to let it enable sideloading.")
+  }
+
+  Write-Host 'Sideloading is disabled: enabling it (/EnableSideloading). It stays enabled after an uninstall.'
+  $unlockKey = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock'
+  if (!(Test-Path $unlockKey)) { New-Item $unlockKey -Force | Out-Null }
+  New-ItemProperty $unlockKey -Name 'AllowAllTrustedApps' -Value 1 -PropertyType DWord -Force | Out-Null
+
+  # A group policy can still forbid it: the error is then raised again here.
+  Add-AppxPackage @appxArgs
 }
