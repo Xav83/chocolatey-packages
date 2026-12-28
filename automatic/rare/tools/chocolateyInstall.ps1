@@ -1,9 +1,9 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$url64         = 'https://github.com/RareDevs/Rare/releases/download/1.12.0.237/Rare-1.12.0.237-x86_64.msi'
-$checksum64    = 'f5e764f761896ea8cfb0b3805758101b6c2618deb0c5a57375c6135fade14e7a'
-$urlArm64      = 'https://github.com/RareDevs/Rare/releases/download/1.12.0.237/Rare-1.12.0.237-arm64.msi'
-$checksumArm64 = 'cf54f956d874be1724ce23f647a46e5dcd3f4f6f9aa74ede6786ce3465ade1dd'
+$url64         = 'https://github.com/RareDevs/Rare/releases/download/1.12.0.246/Rare-1.12.0.246-x86_64.msi'
+$checksum64    = 'a1be2cd6c72e1daa1b44ffdf0f36a031dfdd791aa8b1d7c0b543f129ed02f698'
+$urlArm64      = 'https://github.com/RareDevs/Rare/releases/download/1.12.0.246/Rare-1.12.0.246-arm64.msi'
+$checksumArm64 = '7dbf0ad52049ec8507dce8186afcd299d58e47af6368327437a68b001aae8f47'
 
 # Windows on ARM: Chocolatey has no ARM64 URL and would install the x64 build, which runs emulated.
 # Windows' architecture is read from the registry: this process may itself run emulated (as x64).

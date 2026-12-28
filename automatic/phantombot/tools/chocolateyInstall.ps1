@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop'
 
 $packageName = $env:ChocolateyPackageName
-$url32       = 'https://github.com/PhantomBot/PhantomBot/releases/download/v3.24.9.0/PhantomBot-3.24.9.0-win.zip'
-$checksum32  = '7347d66e4aaf55a1836472cf6bcd6052e383149b81defe17d9e68fb2b9390870'
+$url32       = 'https://github.com/PhantomBot/PhantomBot/releases/download/v3.25.0.0/PhantomBot-3.25.0.0-win.zip'
+$checksum32  = '2eca9940349791a8e1e0d770674cb67eb3c547d3ee6b99fd75a1d87f196f58f4'
 
 $pp = Get-PackageParameters
 
