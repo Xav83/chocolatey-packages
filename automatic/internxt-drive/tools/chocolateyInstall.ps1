@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$url64       = 'https://github.com/internxt/drive-desktop/releases/download/v2.7.3/Internxt-Setup-2.7.3.exe'
-$checksum64  = 'e167245c0e42c130e453879a4beb73600d8b5a3ca8697321ce78fe31f91861e9'
+$url64       = 'https://github.com/internxt/drive-desktop/releases/download/v2.7.4/Internxt-Setup-2.7.4.exe'
+$checksum64  = '8d324e7f24a7aa4ba72520ba9c842ec5d9b2e96efe5ef50e52fb390f524abbda'
 
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
